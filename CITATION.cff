@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use VISTACert in your research, please cite it using the metadata below."
+type: software
+title: "VISTACert: Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation"
+version: "1.0.0"
+date-released: "2026-12-16"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+repository-code: "https://github.com/inSeas0n/vistacert-frontier"
+url: "https://jordanendres.com"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - verifiable-ann
+  - random-projection-forest
+  - koalabear-field
+  - multiset-conservation
+  - online-softmax
+  - semantic-facet-rag
+  - lean4
+  - avx-512
+  - z3
+abstract: "Proof-carrying verifiable ANN index synthesis, prime-field KoalaBear multiset record conservation, exact top-k dominance checking, and 40-byte overflow-safe online max-shifted softmax semantic-facet RAG aggregation with deterministic omitted-mass error bounds, backed by a Pure-Init Lean 4.37.0 proof tower, Z3 SMT verification, and a zero-dependency C++20/AVX-512F verification DLL."

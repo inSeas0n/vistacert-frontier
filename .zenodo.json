@@ -1,0 +1,38 @@
+{
+  "title": "VISTACert: Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "verifiable-ann",
+    "random-projection-forest",
+    "koalabear-field",
+    "multiset-conservation",
+    "online-softmax",
+    "semantic-facet-rag",
+    "lean4",
+    "avx-512",
+    "z3"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/vistacert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "VISTACert v1.0.0 unifies verifiable Random Projection Forest (RPF) ANN index synthesis with folded-PCA adjoints, KoalaBear prime-field order-independent multiset record conservation, certified top-k candidate dominance, and 40-byte overflow-safe online max-shifted softmax semantic-facet RAG aggregation with exact omitted-mass error bounds. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

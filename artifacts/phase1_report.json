@@ -1,0 +1,492 @@
+{
+  "schema": "vistacert.phase1_report.v1",
+  "version": "1.0.0",
+  "gpu_mode": "0B_GPU_CPU_ONLY",
+  "cuda_visible_devices": "-1",
+  "elapsed_seconds": 6.403,
+  "cohort_a": {
+    "golden_4way": {
+      "ok": true,
+      "total_cases": 24,
+      "matched_cases": 24,
+      "parity_pct": 100.0,
+      "golden_sha256": "f880d4385bb7d54c9947b2fd46cf88272cee3b3b7115645c8904800fcfab51f4",
+      "native_sizeof_facet_accum": 40
+    },
+    "z3_symbolic": {
+      "z3_version": "5.5.0",
+      "total": 15,
+      "passed": 15,
+      "all_passed": true
+    },
+    "structured_benchmarks": {
+      "total": 24,
+      "passed": 24,
+      "all_passed": true,
+      "items": [
+        {
+          "id": "rpf_01_d16_L2_nopca",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 16,
+          "depth": 2,
+          "n_records": 64,
+          "pca_rank": null,
+          "padding_ratio": 0.0588,
+          "elapsed_ms": 5.362
+        },
+        {
+          "id": "rpf_02_d32_L3_nopca",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 32,
+          "depth": 3,
+          "n_records": 128,
+          "pca_rank": null,
+          "padding_ratio": 0.3191,
+          "elapsed_ms": 60.833
+        },
+        {
+          "id": "rpf_03_d64_L4_nopca",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 64,
+          "depth": 4,
+          "n_records": 192,
+          "pca_rank": null,
+          "padding_ratio": 0.4,
+          "elapsed_ms": 140.912
+        },
+        {
+          "id": "rpf_04_d128_L5_nopca",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 128,
+          "depth": 5,
+          "n_records": 256,
+          "pca_rank": null,
+          "padding_ratio": 0.5,
+          "elapsed_ms": 183.359
+        },
+        {
+          "id": "rpf_05_d256_L6_nopca",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 256,
+          "depth": 6,
+          "n_records": 256,
+          "pca_rank": null,
+          "padding_ratio": 0.5556,
+          "elapsed_ms": 347.127
+        },
+        {
+          "id": "rpf_06_d32_L3_pca8",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 32,
+          "depth": 3,
+          "n_records": 128,
+          "pca_rank": 8,
+          "padding_ratio": 0.4386,
+          "elapsed_ms": 67.334
+        },
+        {
+          "id": "rpf_07_d64_L4_pca12",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 64,
+          "depth": 4,
+          "n_records": 160,
+          "pca_rank": 12,
+          "padding_ratio": 0.4118,
+          "elapsed_ms": 148.308
+        },
+        {
+          "id": "rpf_08_d128_L4_pca16",
+          "category": "rpf_synthesis",
+          "passed": true,
+          "dim": 128,
+          "depth": 4,
+          "n_records": 192,
+          "pca_rank": 16,
+          "padding_ratio": 0.5,
+          "elapsed_ms": 208.619
+        },
+        {
+          "id": "qry_01_d16_k3_l2_p1",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 16,
+          "k": 3,
+          "metric": "l2",
+          "n_probes": 1,
+          "candidates_checked": 25,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 0.419
+        },
+        {
+          "id": "qry_02_d32_k5_l2_p2",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 32,
+          "k": 5,
+          "metric": "l2",
+          "n_probes": 2,
+          "candidates_checked": 63,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 1.107
+        },
+        {
+          "id": "qry_03_d64_k8_l2_p2",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 64,
+          "k": 8,
+          "metric": "l2",
+          "n_probes": 2,
+          "candidates_checked": 40,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 1.307
+        },
+        {
+          "id": "qry_04_d128_k10_l2_p3",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 128,
+          "k": 10,
+          "metric": "l2",
+          "n_probes": 3,
+          "candidates_checked": 64,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 3.375
+        },
+        {
+          "id": "qry_05_d256_k5_l2_p4",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 256,
+          "k": 5,
+          "metric": "l2",
+          "n_probes": 4,
+          "candidates_checked": 37,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 7.223
+        },
+        {
+          "id": "qry_06_d32_k5_negip_p2",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 32,
+          "k": 5,
+          "metric": "neg_ip",
+          "n_probes": 2,
+          "candidates_checked": 59,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 0.564
+        },
+        {
+          "id": "qry_07_d64_k10_negip_p3",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 64,
+          "k": 10,
+          "metric": "neg_ip",
+          "n_probes": 3,
+          "candidates_checked": 99,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 4.544
+        },
+        {
+          "id": "qry_08_d64_k12_l2_fullscan",
+          "category": "query_topk",
+          "passed": true,
+          "dim": 64,
+          "k": 12,
+          "metric": "l2",
+          "n_probes": 8,
+          "candidates_checked": 128,
+          "bruteforce_routed_exact_match": true,
+          "elapsed_ms": 3.47
+        },
+        {
+          "id": "fac_01_8facets_eps010",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 8,
+          "eps": 0.1,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 8,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 24,
+          "elapsed_ms": 1.263
+        },
+        {
+          "id": "fac_02_16facets_eps005",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 16,
+          "eps": 0.05,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 16,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 48,
+          "elapsed_ms": 12.205
+        },
+        {
+          "id": "fac_03_32facets_skew_eps005",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 32,
+          "eps": 0.05,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 32,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 66,
+          "elapsed_ms": 5.562
+        },
+        {
+          "id": "fac_04_32facets_skew_eps001",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 32,
+          "eps": 0.01,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 32,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 67,
+          "elapsed_ms": 5.476
+        },
+        {
+          "id": "fac_05_32facets_skew_eps0005",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 32,
+          "eps": 0.005,
+          "global_topk_facets_covered": 2,
+          "vistacert_facets_covered": 32,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 55,
+          "elapsed_ms": 5.816
+        },
+        {
+          "id": "fac_06_16facets_extreme_scores",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 16,
+          "eps": 0.02,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 16,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 34,
+          "elapsed_ms": 1.973
+        },
+        {
+          "id": "fac_07_32facets_o1_maint",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 32,
+          "eps": 0.02,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 32,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 54,
+          "elapsed_ms": 12.816
+        },
+        {
+          "id": "fac_08_32facets_zero_eps_exact",
+          "category": "facet_rag",
+          "passed": true,
+          "n_facets": 32,
+          "eps": 0.0,
+          "global_topk_facets_covered": 3,
+          "vistacert_facets_covered": 32,
+          "max_true_err": 0.0,
+          "total_repair_rounds": 35,
+          "elapsed_ms": 32.82
+        }
+      ]
+    }
+  },
+  "cohort_b": {
+    "channel1_hippo_audit": {
+      "source": "hippo_sqlite_readonly",
+      "shelf_name": "research.sqlite",
+      "embedding_model": "embeddinggemma-2",
+      "dimensions": 768,
+      "vector_dtype": "float16",
+      "chunks_loaded": 504,
+      "zero_writes_verified": true,
+      "rpf_index_verified": true,
+      "omitted_chunks": 0,
+      "rpf_build_and_verify_ms": 1226.703,
+      "total_facets": 24,
+      "global_topk_k": 20,
+      "global_topk_facets_covered": 9,
+      "global_topk_starved_facets": 15,
+      "global_topk_coverage_pct": 37.5,
+      "global_topk_max_err_on_covered": 1.67131,
+      "vistacert_eps": 0.05,
+      "vistacert_facets_certified": 24,
+      "vistacert_coverage_pct": 100.0,
+      "vistacert_max_true_err": 0.0,
+      "vistacert_scan_fraction": 1.0
+    },
+    "microbench_avx512_and_o1": {
+      "cpu_arch": "AMD64",
+      "rpf_single_plane_1000x768d": {
+        "avx512_ms": 0.0415,
+        "python_ms": 67.5607,
+        "speedup_x": 1628.0,
+        "parity_mismatches": 0
+      },
+      "koalabear_grand_product_100k": {
+        "avx512_ms": 0.0307,
+        "python_ms": 25.7351,
+        "speedup_x": 838.3,
+        "exact_value_match": true,
+        "product_mod_p": 1973519055
+      },
+      "topk_l2_verify_768d_k16_1000u": {
+        "avx512_ms": 0.0445,
+        "python_ms": 95.4306,
+        "speedup_x": 2144.5,
+        "parity_mismatches": 0
+      },
+      "facet_o1_insert_delete_n10000": {
+        "o1_insert_delete_pair_us": 2.4617,
+        "full_recompute_pair_us": 3202.7,
+        "speedup_x": 1301.0,
+        "roundtrip_drift": 0.0,
+        "sizeof_facet_accum_bytes": 40
+      }
+    }
+  },
+  "cohort_c": {
+    "total_attacks": 12,
+    "blocked_both_layers": 12,
+    "all_blocked": true,
+    "attacks": [
+      {
+        "attack_id": "ATK-01",
+        "description": "Silent record omission during RPF synthesis (BUG1a)",
+        "layer": "VA2 KoalaBear grand product",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1877380256 (ATK-01/02/03)",
+        "mcp_error": "Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1877380256 (ATK-01/02/03)"
+      },
+      {
+        "attack_id": "ATK-02",
+        "description": "Record duplication/substitution replacing vector (BUG1b)",
+        "layer": "VA2 KoalaBear grand product",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Tree 0 bucket 3 rec 2 lvl 0: hyperplane split violation (ATK-04); Tree 0 bucket 3 rec 2 lvl 1: hyperplane split violation (ATK-04); Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1810833491 (ATK-01/02/03); Tree 0 lvl 0: native AVX-512 split check failed (1); Tree 0 lvl 1: native AVX-512 split check failed (1)",
+        "mcp_error": "Tree 0 bucket 3 rec 2 lvl 0: hyperplane split violation (ATK-04); Tree 0 bucket 3 rec 2 lvl 1: hyperplane split violation (ATK-04); Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1810833491 (ATK-01/02/03); Tree 0 lvl 0: native AVX-512 split check failed (1); Tree 0 lvl 1: native AVX-512 split check failed (1)"
+      },
+      {
+        "attack_id": "ATK-03",
+        "description": "Non-unit padding slot (pad_factor=2)",
+        "layer": "VA2 padding-1 invariant",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Tree 0 bucket 0: non-unit pad_factor=2 (ATK-03); Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1022048787 (ATK-01/02/03)",
+        "mcp_error": "Tree 0 bucket 0: non-unit pad_factor=2 (ATK-03); Tree 0: Fiat-Shamir alpha mismatch; Tree 0: declared grand product mismatch; Tree 0: KoalaBear grand product mismatch raw=1576377610 != idx=1022048787 (ATK-01/02/03)"
+      },
+      {
+        "attack_id": "ATK-04",
+        "description": "Misrouted record violating hyperplane split w.x >= tau",
+        "layer": "VA1a AVX-512 + Lean split checker",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Tree 0 bucket 3 rec 2 lvl 0: hyperplane split violation (ATK-04); Tree 0 bucket 3 rec 2 lvl 1: hyperplane split violation (ATK-04); Tree 0: Fiat-Shamir alpha mismatch; Tree 0 lvl 0: native AVX-512 split check failed (1); Tree 0 lvl 1: native AVX-512 split check failed (1)",
+        "mcp_error": "Tree 0 bucket 3 rec 2 lvl 0: hyperplane split violation (ATK-04); Tree 0 bucket 3 rec 2 lvl 1: hyperplane split violation (ATK-04); Tree 0: Fiat-Shamir alpha mismatch; Tree 0 lvl 0: native AVX-512 split check failed (1); Tree 0 lvl 1: native AVX-512 split check failed (1)"
+      },
+      {
+        "attack_id": "ATK-05",
+        "description": "Corrupted folded-PCA projection weight breaking (P^T u).x",
+        "layer": "VA1b folded-PCA adjoint verifier",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Tree 0 lvl 0: folded normal != P^T u (ATK-05); Tree 0 rec 2 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 8 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 9 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 12 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 15 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 16 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 19 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 6 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 13 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 23 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 2 rec 1 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 1 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 2 rec 18 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 18 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 0 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 3 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 4 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 4 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 7 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 10 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 11 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 11 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 14 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 14 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 17 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 20 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 21 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 21 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 lvl 0: native AVX-512 split check failed (6)",
+        "mcp_error": "Tree 0 lvl 0: folded normal != P^T u (ATK-05); Tree 0 rec 2 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 8 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 9 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 12 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 15 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 16 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 19 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 6 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 13 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 23 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 2 rec 1 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 1 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 2 rec 18 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 18 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 0 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 3 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 4 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 4 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 7 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 10 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 11 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 11 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 14 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 14 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 17 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 rec 20 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 bucket 3 rec 21 lvl 0: hyperplane split violation (ATK-04); Tree 0 rec 21 lvl 0: PCA adjoint mismatch (ATK-05); Tree 0 lvl 0: native AVX-512 split check failed (6)"
+      },
+      {
+        "attack_id": "ATK-06",
+        "description": "Dropped true nearest neighbor in routed bucket (BUG2)",
+        "layer": "VA3 exact top-k dominance verifier",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Dropped closer neighbor record 11: d_unselected=241 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 21: d_unselected=290 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 7: d_unselected=365 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 0: d_unselected=408 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 17: d_unselected=408 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 10: d_unselected=483 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 3: d_unselected=522 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 20: d_unselected=522 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 13: d_unselected=525 < d_k=560 (BUG2/ATK-06)",
+        "mcp_error": "Dropped closer neighbor record 11: d_unselected=241 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 21: d_unselected=290 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 7: d_unselected=365 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 0: d_unselected=408 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 17: d_unselected=408 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 10: d_unselected=483 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 3: d_unselected=522 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 20: d_unselected=522 < d_k=560 (BUG2/ATK-06); Dropped closer neighbor record 13: d_unselected=525 < d_k=560 (BUG2/ATK-06)"
+      },
+      {
+        "attack_id": "ATK-07",
+        "description": "Unsorted top-k result list",
+        "layer": "VA3 sorted distance & bucket binding",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Unsorted top-k distances at index 0: 290 > 286 (ATK-07); Unsorted top-k distances at index 1: 286 > 241 (ATK-07)",
+        "mcp_error": "Unsorted top-k distances at index 0: 290 > 286 (ATK-07); Unsorted top-k distances at index 1: 286 > 241 (ATK-07)"
+      },
+      {
+        "attack_id": "ATK-08",
+        "description": "Unrescaled shard merge across differing anchors (BUG3)",
+        "layer": "VA4b 40-byte max-shifted merge verifier",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Unrescaled/corrupted W: claimed=2.0 vs expected=1.0067379469990854 (BUG3/ATK-08); Unrescaled/corrupted S: claimed=6.0 vs expected=5.006737946999086 (BUG3/ATK-08)",
+        "mcp_error": "Unrescaled/corrupted W: claimed=2.0 vs expected=1.0067379469990854 (BUG3/ATK-08); Unrescaled/corrupted S: claimed=6.0 vs expected=5.006737946999086 (BUG3/ATK-08)"
+      },
+      {
+        "attack_id": "ATK-09",
+        "description": "Truncated facet exceeding declared error budget eps (BUG4)",
+        "layer": "VA5 error-envelope repair gate",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "VA5 error budget violated: err_bound=2.0 > eps=0.25 or uncertified (BUG4/ATK-09)",
+        "mcp_error": "VA5 error budget violated: err_bound=2.0 > eps=0.25 or uncertified (BUG4/ATK-09)"
+      },
+      {
+        "attack_id": "ATK-10",
+        "description": "Forged underestimated omitted mass W_omit_fake (BUG5)",
+        "layer": "VA5 omitted-mass consistency gate",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Forged underestimated w_omit=0.05 < true lower bound 1.0 (BUG5/ATK-10)",
+        "mcp_error": "Forged underestimated w_omit=0.05 < true lower bound 1.0 (BUG5/ATK-10)"
+      },
+      {
+        "attack_id": "ATK-11",
+        "description": "Out-of-range facet payload value v > v_max (S > W*v_max)",
+        "layer": "Facet range & positivity validator",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "Weighted sum S=14.0 outside [W*v_min, W*v_max]=[2.0, 10.0] (ATK-11); VA5 error budget violated: err_bound=0.0 > eps=0.25 or uncertified (BUG4/ATK-09)",
+        "mcp_error": "Weighted sum S=14.0 outside [W*v_min, W*v_max]=[2.0, 10.0] (ATK-11); VA5 error budget violated: err_bound=0.0 > eps=0.25 or uncertified (BUG4/ATK-09)"
+      },
+      {
+        "attack_id": "ATK-12",
+        "description": "Tampered bit in golden_vectors.json / cert SHA-256",
+        "layer": "Canonical SHA-256 + 4-way verifier",
+        "shim_blocked": true,
+        "mcp_blocked": true,
+        "passed": true,
+        "shim_error": "SHA-256 mismatch (ATK-12): lean=f880d4385bb7d54c9947b2fd46cf88272cee3b3b7115645c8904800fcfab51f4 py=4faa120bc043f386cc2435b4422d0dcbebda8da894cf8c9ba32f07adc0c588ec cpp=4faa120bc043f386cc2435b4422d0dcbebda8da894cf8c9ba32f07adc0c588ec",
+        "mcp_error": "SHA-256 mismatch (ATK-12): lean=f880d4385bb7d54c9947b2fd46cf88272cee3b3b7115645c8904800fcfab51f4 py=4faa120bc043f386cc2435b4422d0dcbebda8da894cf8c9ba32f07adc0c588ec cpp=4faa120bc043f386cc2435b4422d0dcbebda8da894cf8c9ba32f07adc0c588ec"
+      }
+    ]
+  },
+  "all_gates_passed": true
+}

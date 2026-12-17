@@ -1,0 +1,46 @@
+[project]
+name = "vistacert"
+version = "1.0.0"
+description = "Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Jordan D. Endres", email = "jdendres93@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "z3-solver>=5.5.0.0",
+]
+
+[project.urls]
+Homepage = "https://jordanendres.com"
+Repository = "https://github.com/inSeas0n/vistacert-frontier"
+
+[project.scripts]
+vistacert = "vistacert.cli:main"
+vistacert-mcp = "vistacert.mcp_adapter:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ty.environment]
+extra-paths = [".", "src"]

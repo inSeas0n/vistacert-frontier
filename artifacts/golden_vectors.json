@@ -1,0 +1,43 @@
+{
+  "schema": "vistacert.golden_vectors.v1",
+  "lean_version": "4.37.0",
+  "koalabear_prime": 2130706433,
+  "va1a_splits": [
+    {"id": "va1a_right_basic", "normal": [2, -1, 2, 1], "x": [3, 1, 1, 0], "tau": 2, "expected_right": true, "dot_product": 7, "goes_right": true, "check_pass": true},
+    {"id": "va1a_left_basic", "normal": [2, -1, 2, 1], "x": [0, 2, 1, 0], "tau": 2, "expected_right": false, "dot_product": 0, "goes_right": false, "check_pass": true},
+    {"id": "va1a_boundary_eq_right", "normal": [1, 1, 0, 0], "x": [1, 1, 5, -3], "tau": 2, "expected_right": true, "dot_product": 2, "goes_right": true, "check_pass": true},
+    {"id": "va1a_neg_wrong_side_atk04", "normal": [2, -1, 2, 1], "x": [0, 2, 1, 0], "tau": 2, "expected_right": true, "dot_product": 0, "goes_right": false, "check_pass": false}
+  ],
+  "va1b_folded_pca": [
+    {"id": "va1b_pca_2x4_right", "d": 4, "P": [[1, 0, 1, 0], [0, 1, 0, -1]], "u": [2, -1], "x": [3, 1, 1, 0], "tau": 2, "folded_normal": [2, -1, 2, 1], "projected_x": [4, 1], "folded_dot": 7, "pca_dot": 7, "goes_right": true, "check_pass": true},
+    {"id": "va1b_pca_2x4_left", "d": 4, "P": [[1, 0, 1, 0], [0, 1, 0, -1]], "u": [2, -1], "x": [0, 2, 1, 0], "tau": 2, "folded_normal": [2, -1, 2, 1], "projected_x": [1, 2], "folded_dot": 0, "pca_dot": 0, "goes_right": false, "check_pass": true},
+    {"id": "va1b_pca_2x16_avx512", "d": 16, "P": [[1, -1, 2, 0, 1, 0, -2, 1, 0, 1, 1, -1, 2, 0, -1, 1], [0, 2, -1, 1, 0, 1, 1, -1, 2, 0, -1, 1, 0, 2, 1, -1]], "u": [3, -2], "x": [2, 1, 0, -1, 3, 2, 1, 0, -2, 1, 2, 1, 0, -1, 2, 3], "tau": 4, "folded_normal": [3, -7, 8, -2, 3, -2, -8, 5, -4, 3, 5, -5, 6, -4, -5, 5], "projected_x": [5, -4], "folded_dot": 23, "pca_dot": 23, "goes_right": true, "check_pass": true}
+  ],
+  "va2_multiset": [
+    {"id": "va2_perm_2bucket_padded", "prime": 2130706433, "alpha": 17, "raw_hashes": [3, 7, 11], "buckets": [[{"active": true, "hash": 7}, {"active": false, "hash": 999}], [{"active": true, "hash": 3}, {"active": true, "hash": 11}]], "raw_grand_product": 13440, "index_grand_product": 13440, "check_pass": true},
+    {"id": "va2_perm_4bucket_16slots", "prime": 2130706433, "alpha": 987654321, "raw_hashes": [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010], "buckets": [[{"active": true, "hash": 505}, {"active": true, "hash": 101}, {"active": false, "hash": 0}, {"active": false, "hash": 77777}], [{"active": true, "hash": 909}, {"active": true, "hash": 303}, {"active": true, "hash": 707}, {"active": false, "hash": 12345}], [{"active": true, "hash": 202}, {"active": true, "hash": 808}, {"active": false, "hash": 555}, {"active": false, "hash": 666}], [{"active": true, "hash": 1010}, {"active": true, "hash": 404}, {"active": true, "hash": 606}, {"active": false, "hash": 888}]], "raw_grand_product": 693317179, "index_grand_product": 693317179, "check_pass": true},
+    {"id": "va2_neg_bug1a_omission", "prime": 2130706433, "alpha": 17, "raw_hashes": [3, 7, 11], "buckets": [[{"active": true, "hash": 7}, {"active": false, "hash": 999}], [{"active": true, "hash": 3}, {"active": false, "hash": 11}]], "raw_grand_product": 13440, "index_grand_product": 480, "check_pass": false},
+    {"id": "va2_neg_bug1b_duplication", "prime": 2130706433, "alpha": 17, "raw_hashes": [3, 7, 11], "buckets": [[{"active": true, "hash": 7}, {"active": true, "hash": 3}], [{"active": true, "hash": 3}, {"active": false, "hash": 0}]], "raw_grand_product": 13440, "index_grand_product": 9600, "check_pass": false},
+    {"id": "va2_large_koalabear_wrap", "prime": 2130706433, "alpha": 2130706400, "raw_hashes": [2130706430, 1000000007, 123456789, 42], "buckets": [[{"active": true, "hash": 42}, {"active": true, "hash": 2130706430}], [{"active": true, "hash": 123456789}, {"active": false, "hash": 2130706432}, {"active": true, "hash": 1000000007}]], "raw_grand_product": 236653851, "index_grand_product": 236653851, "check_pass": true}
+  ],
+  "va3_topk": [
+    {"id": "va3_topk_l2_4d_valid", "query": [2, 1, 0, 0], "returned_vecs": [[2, 1, 1, 0], [3, 1, 1, 0]], "unselected_vecs": [[0, 2, 1, 0], [5, 1, 0, 0]], "returned_sq_l2": [1, 2], "unselected_sq_l2": [6, 9], "check_pass": true},
+    {"id": "va3_topk_l2_16d_valid", "query": [1, 0, 2, -1, 1, 2, 0, -1, 1, 1, 0, 2, -1, 0, 1, 2], "returned_vecs": [[1, 0, 2, -1, 1, 2, 0, -1, 1, 1, 0, 2, -1, 0, 1, 2], [2, 0, 2, -1, 1, 2, 0, -1, 1, 1, 0, 2, -1, 0, 1, 2]], "unselected_vecs": [[3, 1, 2, -1, 1, 2, 0, -1, 1, 1, 0, 2, -1, 0, 1, 2], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "returned_sq_l2": [0, 1], "unselected_sq_l2": [5, 24], "check_pass": true},
+    {"id": "va3_neg_bug2_dropped_closer", "query": [0, 0], "returned_vecs": [[3, 0]], "unselected_vecs": [[2, 0], [4, 0]], "returned_sq_l2": [9], "unselected_sq_l2": [4, 16], "check_pass": false},
+    {"id": "va3_neg_unsorted_topk", "query": [0, 0], "returned_vecs": [[3, 0], [2, 0]], "unselected_vecs": [[4, 0]], "returned_sq_l2": [9, 4], "unselected_sq_l2": [16], "check_pass": false}
+  ],
+  "va4_softmax_monoid": [
+    {"id": "va4_rescaled_merge_valid", "w1": {"num": 2, "den": 1}, "s1": {"num": 8, "den": 1}, "w2": {"num": 4, "den": 1}, "s2": {"num": 16, "den": 1}, "scale1": {"num": 1, "den": 4}, "scale2": {"num": 1, "den": 1}, "expected_w": {"num": 9, "den": 2}, "expected_s": {"num": 18, "den": 1}, "merged_w": {"num": 18, "den": 4}, "merged_s": {"num": 72, "den": 4}, "check_pass": true},
+    {"id": "va4_bug3_rescaled_exact_501_101", "w1": {"num": 1, "den": 1}, "s1": {"num": 1, "den": 1}, "w2": {"num": 1, "den": 1}, "s2": {"num": 5, "den": 1}, "scale1": {"num": 1, "den": 100}, "scale2": {"num": 1, "den": 1}, "expected_w": {"num": 101, "den": 100}, "expected_s": {"num": 501, "den": 100}, "merged_w": {"num": 101, "den": 100}, "merged_s": {"num": 501, "den": 100}, "check_pass": true},
+    {"id": "va4_neg_bug3_naive_unrescaled", "w1": {"num": 1, "den": 1}, "s1": {"num": 1, "den": 1}, "w2": {"num": 1, "den": 1}, "s2": {"num": 5, "den": 1}, "scale1": {"num": 1, "den": 100}, "scale2": {"num": 1, "den": 1}, "expected_w": {"num": 2, "den": 1}, "expected_s": {"num": 6, "den": 1}, "merged_w": {"num": 101, "den": 100}, "merged_s": {"num": 501, "den": 100}, "check_pass": false}
+  ],
+  "va4c_insert_delete": [
+    {"id": "va4c_insert_delete_exact", "w": {"num": 5, "den": 1}, "s": {"num": 17, "den": 1}, "dw": {"num": 3, "den": 4}, "v": {"num": 7, "den": 2}, "check_pass": true}
+  ],
+  "va5_facet_bounds": [
+    {"id": "va5_certified_within_eps", "w_obs": {"num": 19, "den": 1}, "s_obs": {"num": 57, "den": 1}, "w_omit": {"num": 1, "den": 1}, "s_omit": {"num": 5, "den": 1}, "v_min": {"num": 1, "den": 1}, "v_max": {"num": 5, "den": 1}, "eps": {"num": 1, "den": 4}, "y_obs": {"num": 57, "den": 19}, "y_true": {"num": 62, "den": 20}, "true_err": {"num": 38, "den": 380}, "err_bound": {"num": 4, "den": 20}, "check_pass": true},
+    {"id": "va5_zero_omit_exact", "w_obs": {"num": 10, "den": 1}, "s_obs": {"num": 33, "den": 1}, "w_omit": {"num": 0, "den": 1}, "s_omit": {"num": 0, "den": 1}, "v_min": {"num": 1, "den": 1}, "v_max": {"num": 5, "den": 1}, "eps": {"num": 1, "den": 100}, "y_obs": {"num": 33, "den": 10}, "y_true": {"num": 33, "den": 10}, "true_err": {"num": 0, "den": 100}, "err_bound": {"num": 0, "den": 10}, "check_pass": true},
+    {"id": "va5_neg_bug4_truncation_exceeds_eps", "w_obs": {"num": 1, "den": 1}, "s_obs": {"num": 1, "den": 1}, "w_omit": {"num": 1, "den": 1}, "s_omit": {"num": 5, "den": 1}, "v_min": {"num": 1, "den": 1}, "v_max": {"num": 5, "den": 1}, "eps": {"num": 1, "den": 4}, "y_obs": {"num": 1, "den": 1}, "y_true": {"num": 6, "den": 2}, "true_err": {"num": 4, "den": 2}, "err_bound": {"num": 4, "den": 2}, "check_pass": false},
+    {"id": "va5_boundary_tight_exact", "w_obs": {"num": 15, "den": 1}, "s_obs": {"num": 15, "den": 1}, "w_omit": {"num": 1, "den": 1}, "s_omit": {"num": 5, "den": 1}, "v_min": {"num": 1, "den": 1}, "v_max": {"num": 5, "den": 1}, "eps": {"num": 1, "den": 4}, "y_obs": {"num": 15, "den": 15}, "y_true": {"num": 20, "den": 16}, "true_err": {"num": 60, "den": 240}, "err_bound": {"num": 4, "den": 16}, "check_pass": true}
+  ]
+}
