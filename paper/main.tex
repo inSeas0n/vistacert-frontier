@@ -1,0 +1,348 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{VERIFIABLE ANN SYNTHESIS, ONLINE SOFTMAX RAG \& LEAN 4 CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{86 Pure-Init Lean~4.37.0 Thms $\cdot$ 0 Choice $\cdot$ 10 Neg.\ Controls}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{2,144.5$\times$ L2 AVX-512 $\cdot$ 1,301$\times$ $O(1)$ $\cdot$ 24/24 Hippo Recall}
+\jdRunningTitle{VISTACert: Verifiable ANN Synthesis \& Certified Softmax Facet RAG}
+\jdRepo{https://github.com/inSeas0n/vistacert-frontier}{github.com/inSeas0n/vistacert-frontier}
+\jdDoi{https://doi.org/10.5281/zenodo.25315662}{10.5281/zenodo.25315662}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{VISTACert: Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation}
+\jdSummary{Trustworthy vector search and retrieval-augmented generation (RAG) face two coupled integrity failures: query-only proofs over a committed approximate nearest-neighbor (ANN) index cannot detect records silently omitted or duplicated during index synthesis, while global top-$k$ vector retrieval starves minority semantic facets without error guarantees and naive softmax shard merges corrupt or overflow across differing score anchors. Here we present \textbf{VISTACert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying verification engine uniting verifiable Random Projection Forest (\texttt{RPF}) index synthesis with folded-PCA linear adjoints and order-independent KoalaBear prime-field ($P = 2^{31} - 2^{24} + 1 = 2130706433$) multiset record conservation, exact routed squared-$L_2$/inner-product top-$k$ dominance checking, and a \texttt{40}-byte overflow-safe mergeable max-shifted online softmax facet accumulator paired with a deterministic omitted-mass error envelope and repair gate. A five-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{86} audited theorems, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Lean.trustCompiler}, \texttt{10/10} failing kernel negative controls) alongside \texttt{15/15} Z3~5.5.0 symbolic checks mechanizes \texttt{VA1a}--\texttt{VA5} while refuting \texttt{BUG1a}--\texttt{BUG5} and \texttt{ATK-03}. Across 4-way semantic-fidelity parity (\texttt{24/24} golden vectors, \texttt{0} mismatches, \texttt{sizeof(VistaFacetAccum) == 40}, SHA-256 \texttt{f880d438...fab51f4}) and \texttt{24/24} structured benchmarks, VISTACert audits \texttt{504} real \texttt{768d} \texttt{float16} Hippo chunks across \texttt{24} document facets read-only (\texttt{0} writes, \texttt{0} omitted chunks), raising facet coverage from \texttt{9/24} (\texttt{37.5\%}, max err \texttt{1.67131}) under global top-$k$ to \texttt{24/24} (\texttt{100.0\%}, max err \texttt{0.0} $\le$ \texttt{0.05}), delivers up to \texttt{2,144.5$\times$} \texttt{AVX-512F} and \texttt{1,301.0$\times$} $O(1)$ speedups (\texttt{0.0} drift), and blocks \texttt{12/12} adversarial red-team attacks across both Python shim and 8-tool MCP server.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_vistacert_hybrid.pdf}
+  \jdcaptiontwo{Verifiable \texttt{RPF} index synthesis, KoalaBear multiset conservation, 40-byte certified online softmax facets, and \texttt{AVX-512F}/$O(1)$ acceleration.}{\textbf{a}, Nano Banana~3 studio plate illustrating frosted crystal vector-bucket clusters encircled by iridescent blue-violet orbital facet rings, flowing left-to-right into VISTACert's three verified stages: fixed-capacity \texttt{RPF} + folded-PCA synthesis with KoalaBear $F_P$ ($P = 2^{31} - 2^{24} + 1$) multiset conservation (\texttt{24/24} Cohort~A benchmarks, \texttt{0} omitted chunks across \texttt{504} Hippo vectors), 40-byte overflow-safe max-shifted online softmax facets (\texttt{24/24} Hippo recall, \texttt{0.0} $\le$ \texttt{0.05} true error, \texttt{1,301.0$\times$} $O(1)$ insert+delete with \texttt{0.0} drift), and the 5-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{86} theorems, \texttt{0}~\texttt{Classical.choice}, \texttt{10/10} negative controls, \texttt{15/15} Z3, \texttt{24/24} 4-way parity, \texttt{12/12} red-team blocked). \textbf{b}, Read-only Hippo \texttt{research.sqlite} 24-facet RAG audit (\texttt{504}$\times$\texttt{768d} \texttt{float16} \texttt{embeddinggemma-2} chunks, \texttt{0} writes): global top-$k$ ($k=20$) covers only \texttt{9/24} facets (\texttt{37.5\%}), certifies \texttt{0/24} within $\varepsilon = 0.05$, and starves \texttt{15} facets (max error \texttt{1.67131}), whereas VISTACert certifies \texttt{24/24} facets (\texttt{100.0\%}, \texttt{0} starved, max true error \texttt{0.000}). \textbf{c}, C++20/\texttt{AVX-512F} and $O(1)$ median speedups ($\log_{10}\times$, \texttt{0} parity diffs) over Pure-Python/full-recompute baselines: \texttt{768d} L2 top-$k$ verification (\textbf{2,144.5$\times$}), \texttt{1000}$\times$\texttt{768d} \texttt{RPF} hyperplane batch check (\textbf{1,628.0$\times$}), $O(1)$ 40-byte insert+delete at $N = 10{,}000$ (\textbf{1,301.0$\times$}), and \texttt{100k}-slot KoalaBear grand product (\textbf{838.3$\times$}).}
+  \label{fig:va_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Index-Synthesis Blind Spots and Minority-Facet Starvation}
+\label{sec:intro}
+% ============================================================================
+
+Vector databases and retrieval-augmented generation (RAG) pipelines increasingly serve high-stakes analytical queries where silent index corruption or incomplete semantic aggregation invalidates downstream decisions. Two complementary 2026 frontier studies isolate distinct soundness gaps across the vector-search stack \cite{qiu2026vista,ding2026beyond}:
+
+\begin{enumerate}
+  \item \textbf{Index-synthesis omission, duplication, and padding exploits (\texttt{BUG1a}/\texttt{BUG1b}/\texttt{ATK-03}):} Query-only proofs over a committed approximate nearest-neighbor (ANN) index verify search execution against whatever buckets happen to be stored, leaving providers free to silently drop records (\texttt{BUG1a}) or duplicate/substitute entries (\texttt{BUG1b}) during index construction \cite{qiu2026vista}. Random Projection Forests (\texttt{RPF}) with fixed-capacity buckets \cite{dasgupta2008random} close this gap only when hyperplane routing (\texttt{VA1a}), optional public folded-PCA linear maps (\texttt{VA1b}), and order-independent prime-field multiset conservation with padding-\texttt{1} invariance (\texttt{VA2}) are jointly certified.
+  \item \textbf{Uncertified top-$k$ candidate dropping and unrescaled softmax merges (\texttt{BUG2}/\texttt{BUG3}):} Even over an honest index, a server can omit a closer neighbor from a routed bucket (\texttt{BUG2}) or return an unsorted list unless exact sorted dominance (\texttt{VA3}) is verified. Downstream, distributed relevance-weighted facet aggregation relies on max-shifted online softmax accumulators \cite{milakov2018online}; merging shards across differing score anchors without exponential rescaling (\texttt{BUG3}) corrupts estimates by nearly \texttt{2.0} units (\texttt{3.0} vs.\ \texttt{501/101}).
+  \item \textbf{Minority-facet starvation and forged error budgets (\texttt{BUG4}/\texttt{BUG5}):} Global top-$k$ retrieval concentrates its budget on high-similarity clusters and starves minority semantic facets while reporting zero accuracy guarantee (\texttt{BUG4}) \cite{ding2026beyond}. Formulating grouped RAG aggregation as a per-facet Nadaraya--Watson kernel regression estimator \cite{nadaraya1964estimating,watson1964smooth} provides an exact omitted-mass error bound (\texttt{VA5}), yet an adversarial aggregator can still bypass the gate by under-reporting the omitted softmax mass $W_{\mathrm{omit}}$ (\texttt{BUG5}).
+\end{enumerate}
+
+\textbf{VISTACert} (\texttt{v1.0.0}) unifies verifiable ANN index synthesis and certified semantic-facet RAG aggregation inside one strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture (Fig.~\ref{fig:va_hero} and Fig.~\ref{fig:va_arch}):
+\begin{itemize}
+  \item \textbf{Five-Module Pure-\texttt{Init} Lean~4.37.0 Proof Tower \& Z3 Suite:} \texttt{86} audited theorems (\texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Lean.trustCompiler}), \texttt{10/10} failing kernel negative controls (\texttt{rc=1}), and \texttt{15/15} Z3~5.5.0 symbolic checks mechanize \texttt{VA1a}--\texttt{VA5} while refuting \texttt{BUG1a}--\texttt{BUG5} and \texttt{ATK-03}.
+  \item \textbf{Zero-Dependency C++20/\texttt{AVX-512F} Core, 40-Byte Accumulator \& 4-Way Parity:} An 850-LOC C++20/\texttt{AVX-512F} DLL with a compile-time-asserted \texttt{40}-byte \texttt{VistaFacetAccum} struct delivers \texttt{2,144.5$\times$} L2 top-$k$ verification, \texttt{1,628.0$\times$} \texttt{RPF} hyperplane batch verification, \texttt{1,301.0$\times$} $O(1)$ insert+delete maintenance (\texttt{0.0} drift), and \texttt{838.3$\times$} KoalaBear grand-product acceleration, locked to \texttt{24/24} bit-exact 4-way golden vectors (SHA-256 \texttt{f880d438...fab51f4}).
+  \item \textbf{Real-Corpus Hippo Audit \& Fail-Closed Red-Team Defense:} Passes \texttt{24/24} structured benchmarks, audits \texttt{504} real \texttt{768d} \texttt{float16} Hippo chunks across \texttt{24} facets read-only (\texttt{0} writes, \texttt{100.0\%} coverage vs.\ \texttt{37.5\%} for global top-$k$), and blocks \texttt{12/12} red-team exploits identically across both drop-in Python shim and 8-tool JSON-RPC~2.0 MCP server.
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.85cm, align=center, inner sep=5.5pt] (inp) at (0, 0)
+    {\sffamily\footnotesize\bfseries Corpus \& Query\\[-1pt]\scriptsize Int32 Vectors + Facets\\[-1pt]\scriptsize Public PCA Map $P$};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=3.55cm, align=center, inner sep=5.5pt] (rpf) at (4.15, 0)
+    {\sffamily\footnotesize\bfseries Verifiable RPF Synthesis\\[-1pt]\scriptsize Hyperplane Split (\texttt{VA1a})\\[-1pt]\scriptsize Folded-PCA $(P^T u){\cdot}x$ (\texttt{VA1b})\\[-1pt]\scriptsize KoalaBear $F_P$ Pad-\texttt{1} (\texttt{VA2})};
+
+  \node[draw=GRGreen, fill=white, rounded corners=3pt, text width=4.10cm, align=center, inner sep=6pt] (rag) at (8.95, 0)
+    {\sffamily\footnotesize\bfseries Top-$k$ \& 40-B Softmax Facets\\[-1pt]\scriptsize Sorted L2/IP Dominance (\texttt{VA3})\\[-1pt]\scriptsize 40-B \texttt{(m,W,S,v\_min,v\_max)} (\texttt{VA4})\\[-1pt]\scriptsize Omitted-Mass Repair Gate (\texttt{VA5})};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (cert) at (13.55, 0.85)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} Lean 4.37.0 Cert Emitter\\[-1pt]\scriptsize\color{GRBody} RPF, Top-$k$ \& Facet Certs\\[-1pt]\scriptsize\color{GRBody} Live Kernel Check (\texttt{32/32})};
+
+  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (par) at (13.55, -0.85)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} 4-Way Parity \& Hippo\\[-1pt]\scriptsize\color{GRBody} 24/24 Vectors $\cdot$ \texttt{sizeof==40}\\[-1pt]\scriptsize\color{GRBody} 24/24 Facets (\texttt{504$\times$768d})};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=5.25cm, align=center, inner sep=5pt] (lean) at (4.95, -2.35)
+    {\sffamily\footnotesize\bfseries Pure-\texttt{Init} Lean 4.37.0 Proof Tower\\[-1pt]\scriptsize 86 Audited Thms (0 Choice) $\cdot$ 10/10 Neg.\ \texttt{rc=1}\\[-1pt]\scriptsize 15/15 Z3~5.5.0 $\cdot$ 0 Mathlib $\cdot$ 0 \texttt{sorryAx}};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=4.35cm, align=center, inner sep=5pt] (rt) at (11.05, -2.35)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Fail-Closed Shim \& MCP\\[-1pt]\scriptsize\color{GRBody} 12/12 Attacks Blocked (\texttt{ATK-01}--\texttt{ATK-12})\\[-1pt]\scriptsize\color{GRBody} 8 \texttt{vista\_*} JSON-RPC 2.0 Tools};
+
+  \draw[->, color=GRInk] (inp.east) -- (rpf.west);
+  \draw[->, color=GRInk] (rpf.east) -- (rag.west);
+  \draw[->, color=AGVioletInk] (rag.east) -- (11.42, 0) -- (11.42, 0.85) -- (cert.west);
+  \draw[->, color=GRGreen] (rag.east) -- (11.42, 0) -- (11.42, -0.85) -- (par.west);
+  \draw[->, dashed, color=GRBlue] (5.95, -1.72) -- (5.95, -1.32) -- (7.95, -1.32) -- (7.95, -0.88);
+  \draw[->, dashed, color=GRBlue] (4.15, -1.72) -- (4.15, -0.88);
+  \draw[<->, dashed, color=AGGoldInk] (11.05, -1.72) -- (11.05, -1.32) -- (9.85, -1.32) -- (9.85, -0.88);
+\end{tikzpicture}}
+\caption{End-to-end architecture of \textbf{VISTACert} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). Quantized corpus vectors and optional public PCA maps flow through verifiable fixed-capacity \texttt{RPF} synthesis with KoalaBear $F_P$ multiset conservation (\texttt{VA1a}--\texttt{VA2}), exact routed squared-$L_2$/IP top-$k$ dominance verification (\texttt{VA3}), and 40-byte overflow-safe max-shifted online softmax semantic-facet aggregation with deterministic omitted-mass repair (\texttt{VA4}--\texttt{VA5}), backed by a 5-module Pure-\texttt{Init} Lean~4.37.0 proof tower, 4-way semantic parity, and an 8-tool fail-closed MCP server.}
+\label{fig:va_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Five-Module Pure-Init Lean 4.37.0 Proof Tower}
+\label{sec:theory}
+% ============================================================================
+
+VISTACert's five Pure-\texttt{Init} Lean~4.37.0 modules \cite{demoura2021lean4} compile strictly with \texttt{-D warningAsError=true} and \texttt{-D warn.sorry=true}, zero Mathlib dependencies, zero transcendental axioms, \texttt{86} audited theorems (\texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.\allowbreak choice}, \texttt{0}~\texttt{Lean.\allowbreak ofReduceBool}, \texttt{0}~\texttt{Lean.\allowbreak trustCompiler}), \texttt{10/10} kernel-failing negative controls (\texttt{lean/\allowbreak neg/\allowbreak neg\_01..\allowbreak neg\_10.lean}, \texttt{rc=1}), and \texttt{15/15} Z3~5.5.0 symbolic checks \cite{demoura2008z3} (Table~\ref{tab:va_lean}).
+
+\subsection{VA1--VA2: RPF Splitting, Folded-PCA Adjoint \& KoalaBear Multiset Conservation}
+
+Modules~1--2 (\texttt{ExactFieldRatCore.lean}, \texttt{39} theorems; \texttt{RPFIndexSynthesis.lean}, \texttt{15} theorems) construct the KoalaBear prime field $F_P$ with $P = 2^{31} - 2^{24} + 1 = 2130706433$ (\texttt{koalaBearP\_\allowbreak formula}), constructive exact rationals \texttt{RatQ}, and exact integer vector/matrix arithmetic:
+
+\begin{theorem}[{Hyperplane Partition, Folded-PCA Adjoint \& KoalaBear Multiset Conservation (\texttt{VA1a}--\texttt{VA2}); Modules~1--2}]
+Let $h = (w, \tau) \in \mathbb{Z}^d \times \mathbb{Z}$ be a quantized hyperplane, $P_{\mathrm{pca}} \in \mathbb{Z}^{k \times d}$ a public linear projection, and $\alpha \in F_P$ a Fiat--Shamir challenge.
+\begin{enumerate}
+  \item \emph{Exclusive \& Exhaustive Routing (\texttt{va1a\_\allowbreak hyperplane\_\allowbreak exhaustive}, \texttt{va1a\_\allowbreak hyperplane\_\allowbreak exclusive}, \texttt{va1a\_\allowbreak goesLeft\_\allowbreak eq\_\allowbreak not\_\allowbreak goesRight}):} Every vector $x \in \mathbb{Z}^d$ routes strictly right ($w \cdot x \ge \tau$) or strictly left ($w \cdot x < \tau$), with neither gaps nor double assignments.
+  \item \emph{Folded-PCA Adjoint Equivalence (\texttt{va1b\_\allowbreak folded\_\allowbreak pca\_\allowbreak adjoint}, \texttt{va1b\_\allowbreak folded\_\allowbreak pca\_\allowbreak split\_\allowbreak equiv}):} Folding $P_{\mathrm{pca}}$ into the hyperplane normal $u \mapsto P_{\mathrm{pca}}^T u$ satisfies $(P_{\mathrm{pca}}^T u) \cdot x = u \cdot (P_{\mathrm{pca}} x)$ identically and yields identical binary routing without committing separate projected copies of $x$.
+  \item \emph{Order-Independent Multiset Conservation \& Padding-\texttt{1} Invariance (\texttt{va2\_\allowbreak grandProduct\_\allowbreak perm}, \texttt{va2\_\allowbreak bucketProduct\_\allowbreak padding\_\allowbreak invariant}, \texttt{va2\_\allowbreak multiset\_\allowbreak conservation}):} Assigning active bucket slots factor $(\alpha + h_i) \bmod P$ and inactive padding slots factor $1 \in F_P$, any permutation \texttt{ListPerm} of raw record hashes across fixed-capacity buckets preserves the grand product
+  \[
+    \prod_{h \in \mathcal{R}} (\alpha + h) \;\equiv\; \prod_{B \in \mathcal{T}} \prod_{s \in B} \mathrm{slotFactor}(s.\mathrm{active}, \alpha, s.h) \pmod{P}.
+  \]
+  Concrete kernel theorems refute record omission (\texttt{bug1a\_\allowbreak omission\_\allowbreak refuted}), duplication/substitution (\texttt{bug1b\_\allowbreak duplication\_\allowbreak refuted}), and non-unit padding factors (\texttt{atk03\_\allowbreak nonunit\_\allowbreak padding\_\allowbreak refuted}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{VA1b}--\texttt{VA2})]
+For \texttt{VA1b}, structural induction over the rows of $P_{\mathrm{pca}}$ paired with entries of $u$ uses integer dot-product linearity (\texttt{dotInt\_\allowbreak vecAdd\_\allowbreak left}, \texttt{dotInt\_\allowbreak vecScale\_\allowbreak left}) to commute summation order between $P_{\mathrm{pca}}^T u$ and $P_{\mathrm{pca}} x$. For \texttt{VA2}, induction on each bucket's slot list reduces inactive slots via $x \cdot 1 = x$ in $F_P$ (\texttt{Fp.one\_mul}), flattening \texttt{indexProduct} into \texttt{grandProduct} over \texttt{indexActiveHashes}; induction on constructive \texttt{ListPerm} then applies $F_P$ multiplicative commutativity and associativity (\texttt{Fp.mul\_\allowbreak left\_\allowbreak comm}) on adjacent transpositions. By Schwartz--Zippel \cite{schwartz1980fast}, distinct multisets of size $N$ collide under a random $\alpha \in F_P$ with probability at most $N / P$.
+\end{proof}
+
+\subsection{VA3: Exact Routed Squared-$L_2$ and Inner-Product Top-$k$ Dominance}
+
+Module~3 (\texttt{QueryRoutingTopK.lean}, \texttt{8} theorems) proves that ascending sortedness of the $k$ returned exact integer distances combined with a linear cutoff scan against every unselected candidate in the probed buckets guarantees universal dominance:
+
+\begin{theorem}[{Exact Sorted Top-$k$ Dominance (\texttt{VA3}); Module~3}]
+For any query $q \in \mathbb{Z}^d$, non-empty returned list $R$, and unselected routed candidate list $U$: if the exact integer squared-$L_2$ distances (or negated inner products $-q \cdot v$) of $R$ are sorted non-decreasing (\texttt{isSortedAsc}) with final cutoff $d_k = \mathrm{last}(R)$ and every $u \in U$ satisfies $d_k \le d(q, u)$, then every $r \in R$ dominates every $u \in U$ (\texttt{va3\_\allowbreak topk\_\allowbreak dominance}, \texttt{va3\_\allowbreak sqL2\_\allowbreak topk\_\allowbreak dominance}, \texttt{va3\_\allowbreak ip\_\allowbreak topk\_\allowbreak dominance}). Dropping a closer neighbor ($d_u = 4 < d_k = 9$, \texttt{bug2\_\allowbreak dropped\_\allowbreak closer\_\allowbreak neighbor\_\allowbreak refuted}) and unsorted top-$k$ lists (\texttt{unsorted\_\allowbreak topk\_\allowbreak refuted}) are constructively refuted.
+\end{theorem}
+
+\subsection{VA4--VA5: Online Softmax Monoid \& Cross-Multiplied Omitted-Mass Error Envelope}
+
+Modules~4--5 (\texttt{OnlineSoftmaxFacetBound.lean}, \texttt{12} theorems; \texttt{InhabitationAndRefinement.lean}, \texttt{12} theorems) formalize the exact rational mirror \texttt{FacetStateQ} of the \texttt{40}-byte online max-shifted softmax accumulator $(m, W, S, v_{\min}, v_{\max})$ representing Nadaraya--Watson estimate $\hat{y} = S / W$ over positive weights bounded in $[W v_{\min}, W v_{\max}]$:
+
+\begin{theorem}[{Shift-Invariant Online Softmax Monoid, $O(1)$ Maintenance \& Omitted-Mass Envelope (\texttt{VA4a}--\texttt{VA5}); Modules~4--5}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{Scale Invariance \& Overflow-Safe Monoid (\texttt{va4a\_\allowbreak scale\_\allowbreak invariance}, \texttt{va4a\_\allowbreak rescale\_\allowbreak preserves\_\allowbreak valid}, \texttt{va4b\_\allowbreak shift\_\allowbreak exponents\_\allowbreak nonpos}, \texttt{va4b\_\allowbreak merge\_\allowbreak comm}, \texttt{va4b\_\allowbreak merge\_\allowbreak assoc}):} Positive rescaling $(W, S) \mapsto (\sigma W, \sigma S)$ preserves $\hat{y} = S / W$ and validity identically. Shifting two shards to $m' = \max(m_a, m_b)$ guarantees non-positive exponents $m_a - m' \le 0$ and $m_b - m' \le 0$ (relative scale factors in $(0, 1]$, eliminating exponential overflow), and yields a strictly commutative, cocycle-associative shard merge.
+  \item \emph{$O(1)$ Incremental Maintenance (\texttt{va4c\_\allowbreak insert\_\allowbreak delete\_\allowbreak exact}):} Inserting and deleting any ordinary non-anchor item $(\Delta w, v)$ restores $(m, W, S)$ identically up to exact \texttt{RatQ} equivalence.
+  \item \emph{Exact Per-Facet Omitted-Mass Error Envelope \& Repair Gate (\texttt{va5\_\allowbreak omitted\_\allowbreak mass\_\allowbreak error\_\allowbreak bound}, \texttt{va5\_\allowbreak repair\_\allowbreak gate\_\allowbreak sound}, \texttt{va5\_\allowbreak repair\_\allowbreak gate\_\allowbreak must\_\allowbreak reject}):} For any valid observed shard $(W_{\mathrm{obs}}, S_{\mathrm{obs}})$ with $W_{\mathrm{obs}} > 0$ and valid omitted remainder $(W_{\mathrm{omit}}, S_{\mathrm{omit}})$ with $W_{\mathrm{omit}} \ge 0$ and payload values bracketed in $[v_{\min}, v_{\max}]$, the true full-facet estimate $\hat{y}_{\mathrm{true}} = (S_{\mathrm{obs}} + S_{\mathrm{omit}}) / (W_{\mathrm{obs}} + W_{\mathrm{omit}})$ satisfies
+  \[
+    \left|\hat{y}_{\mathrm{true}} - \hat{y}_{\mathrm{obs}}\right|
+    \;\le\;
+    \frac{W_{\mathrm{omit}}}{W_{\mathrm{obs}} + W_{\mathrm{omit}}} \cdot (v_{\max} - v_{\min}).
+  \]
+  Concrete kernel theorems refute unrescaled anchor merges (\texttt{bug3\_\allowbreak unrescaled\_\allowbreak merge\_\allowbreak refuted}, error \texttt{198/101 > 1.96}), truncated facets exceeding $\varepsilon$ (\texttt{bug4\_\allowbreak truncation\_\allowbreak exceeds\_\allowbreak eps\_\allowbreak refuted}), and forged underestimates of $W_{\mathrm{omit}}$ (\texttt{bug5\_\allowbreak forged\_\allowbreak w\_\allowbreak omit\_\allowbreak refuted}), while Module~5 supplies 7 non-vacuity inhabitation witnesses and 5 sound executable checkers (\texttt{checkHyperplaneSplit\_\allowbreak sound} through \texttt{checkFacetErrorBudget\_\allowbreak sound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{VA5})]
+By exact cross-multiplication in \texttt{RatQ} (\texttt{ratq\_\allowbreak diff\_\allowbreak identity}), $\hat{y}_{\mathrm{true}} - \hat{y}_{\mathrm{obs}} = (W_{\mathrm{obs}} S_{\mathrm{omit}} - W_{\mathrm{omit}} S_{\mathrm{obs}}) / ((W_{\mathrm{obs}} + W_{\mathrm{omit}}) W_{\mathrm{obs}})$. Since $W_{\mathrm{obs}} v_{\min} \le S_{\mathrm{obs}} \le W_{\mathrm{obs}} v_{\max}$ and $W_{\mathrm{omit}} v_{\min} \le S_{\mathrm{omit}} \le W_{\mathrm{omit}} v_{\max}$ with $W_{\mathrm{obs}} > 0$ and $W_{\mathrm{omit}} \ge 0$, the numerator is bracketed symmetrically inside $\pm W_{\mathrm{obs}} W_{\mathrm{omit}} (v_{\max} - v_{\min})$. Canceling the positive factor $W_{\mathrm{obs}}$ via \texttt{ratq\_\allowbreak bound\_\allowbreak identity} yields $|\hat{y}_{\mathrm{true}} - \hat{y}_{\mathrm{obs}}| \le \frac{W_{\mathrm{omit}}}{W_{\mathrm{obs}} + W_{\mathrm{omit}}}(v_{\max} - v_{\min})$ using purely constructive integer arithmetic with zero transcendental axioms.
+\end{proof}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Five-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{lean/VerifyAxioms.lean}) and Z3~5.5.0 symbolic suite (\texttt{proofs/symbolic/verify\_vistacert\_z3.py}). All \texttt{86} theorems carry \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Lean.ofReduceBool}, and \texttt{0}~\texttt{Lean.trustCompiler}; \texttt{10/10} negative controls fail kernel elaboration (\texttt{rc=1}).}
+\label{tab:va_lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\jdheadrow
+\textbf{Lean 4.37.0 Module / Verification Suite} & \textbf{Theorems / Checks} & \textbf{Axiom Profile} & \textbf{Formalized Laws} & \textbf{Refuted Bugs / Controls} \\
+\midrule
+\texttt{ExactFieldRatCore.lean} & 39 thms & \texttt{0} Choice / \texttt{sorryAx} & KoalaBear $F_P$ ($2^{31}{-}2^{24}{+}1$), \texttt{RatQ}, int dot/$L_2$ & Padding-\texttt{1} slot factor algebra \\
+\texttt{RPFIndexSynthesis.lean} & 15 thms & \texttt{0} Choice / \texttt{sorryAx} & \texttt{VA1a} split, \texttt{VA1b} folded PCA, \texttt{VA2} multiset & \texttt{BUG1a}, \texttt{BUG1b}, \texttt{ATK-03} \\
+\texttt{QueryRoutingTopK.lean} & 8 thms & \texttt{0} Choice / \texttt{sorryAx} & \texttt{VA3} sorted exact squared-$L_2$ \& IP dominance & \texttt{BUG2} (dropped closer), unsorted \\
+\texttt{OnlineSoftmaxFacetBound.lean} & 12 thms & \texttt{0} Choice / \texttt{sorryAx} & \texttt{VA4a}--\texttt{VA4c} monoid/$O(1)$, \texttt{VA5} error bound & \texttt{BUG3}, \texttt{BUG4}, \texttt{BUG5} \\
+\texttt{InhabitationAndRefinement.lean} & 12 thms & \texttt{0} Choice / \texttt{sorryAx} & 7 non-vacuity witnesses + 5 sound cert checkers & Bridges Lean~4 to C++/Python \\
+\midrule
+\texttt{lean/neg/neg\_01..neg\_10.lean} & 10 neg.\ controls & Kernel \texttt{rc=1} (10/10) & Rejects false split, PCA, multiset, merge, budget & 0 false accepts \\
+\texttt{proofs/symbolic/verify\_vistacert\_z3.py} & 15 Z3~5.5.0 checks & 15/15 PASS (SAT+UNSAT) & 8/8 laws (\texttt{VA1a}--\texttt{VA5}) anti-vacuity + UNSAT & 7/7 concrete bug witnesses \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{C++20/AVX-512F Core, 40-Byte Accumulator \& 4-Way Parity}
+\label{sec:systems}
+% ============================================================================
+
+VISTACert's zero-dependency 850-LOC C++20/\texttt{AVX-512F} DLL (\texttt{csrc/\allowbreak vistacert\_\allowbreak core.cpp}, ABI~v1, MSVC VS~2022 \texttt{/O2 /arch:AVX512 /fp:precise /std:c++20 /W3 /WX}) accelerates all four verification kernels while enforcing exact ABI layout:
+\begin{itemize}
+  \item \textbf{Exact Integer \texttt{AVX-512F} Dot, Folded-PCA \& Squared-$L_2$ Kernels:} \texttt{vista\_\allowbreak dot\_\allowbreak i32\_\allowbreak avx512}, \texttt{vista\_\allowbreak rpf\_\allowbreak verify\_\allowbreak single\_\allowbreak plane\_\allowbreak avx512}, \texttt{vista\_\allowbreak folded\_\allowbreak pca\_\allowbreak verify\_\allowbreak avx512}, and \texttt{vista\_\allowbreak verify\_\allowbreak topk\_\allowbreak l2\_\allowbreak avx512} widen signed 32-bit coordinates into 64-bit lanes via \texttt{\_mm512\_\allowbreak cvtepi32\_\allowbreak epi64}, \texttt{\_mm512\_\allowbreak mul\_\allowbreak epi32}, and \texttt{\_mm512\_\allowbreak add\_\allowbreak epi64}, eliminating 32-bit overflow and floating-point rounding drift.
+  \item \textbf{16-Lane KoalaBear Grand Product:} \texttt{vista\_\allowbreak koalabear\_\allowbreak grand\_\allowbreak product\_\allowbreak avx512} evaluates $(\alpha + h_i) \bmod P$ across 16 slots per cycle using \texttt{\_mm512\_\allowbreak mask\_\allowbreak blend\_\allowbreak epi32} to substitute factor~\texttt{1} on inactive padding slots and \texttt{\_mm512\_\allowbreak mul\_\allowbreak epu32}/\texttt{\_mm512\_\allowbreak mask\_\allowbreak sub\_\allowbreak epi64} for exact modular reduction mod $P = 2130706433$.
+  \item \textbf{40-Byte Overflow-Safe Softmax Accumulator \& Exact \texttt{RatQ} Mirrors:} \texttt{VistaFacetAccum} packs five IEEE-754 \texttt{binary64} fields \texttt{(m, W, S, v\_min, v\_max)} verified at compile time via \texttt{static\_assert(\allowbreak sizeof(VistaFacetAccum) == 40)} for \texttt{vista\_\allowbreak facet\_\allowbreak merge\_\allowbreak 40b}, \texttt{vista\_\allowbreak facet\_\allowbreak insert\_\allowbreak delete\_\allowbreak 40b}, and \texttt{vista\_\allowbreak facet\_\allowbreak check\_\allowbreak budget\_\allowbreak 40b}, paired with exact integer-rational mirrors (\texttt{vista\_\allowbreak check\_\allowbreak softmax\_\allowbreak merge\_\allowbreak exact\_\allowbreak q}, \texttt{vista\_\allowbreak check\_\allowbreak facet\_\allowbreak budget\_\allowbreak exact\_\allowbreak q}) and canonical FIPS~180-4 SHA-256 (\texttt{vista\_\allowbreak sha256\_\allowbreak canonical}).
+\end{itemize}
+
+To eliminate specification-to-implementation translation drift \cite{hansen2026translation}, VISTACert enforces 4-way semantic-fidelity closure across \textbf{24/24} Lean-emitted golden vectors (\texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json}, SHA-256 \texttt{f880d438...fab51f4}: \texttt{4} \texttt{VA1a}, \texttt{3} \texttt{VA1b}, \texttt{5} \texttt{VA2}, \texttt{4} \texttt{VA3}, \texttt{3} \texttt{VA4}, \texttt{1} \texttt{VA4c}, and \texttt{4} \texttt{VA5} cases) comparing Pure-\texttt{Init} Lean~4.37.0, the compiled C++20/\texttt{AVX-512F} DLL, the Pure-Python \texttt{Fraction}/Z3 reference, and an independent brute-force linear-scan and full-corpus facet oracle with \textbf{0 mismatches}. In addition, \texttt{src/vistacert/\allowbreak lean\_\allowbreak emitter.py} emits standalone Pure-\texttt{Init} Lean~4.37.0 proof artifacts for \texttt{RPF} trees, \texttt{VA3} top-$k$ queries, and \texttt{VA5} facet budgets; all three emitted certificate classes elaborate cleanly under the live Lean~4.37.0 kernel inside the \texttt{32/32} \texttt{pytest} suite.
+
+% ============================================================================
+\section{Empirical Evaluation: Cohorts A, B, and C}
+\label{sec:eval}
+% ============================================================================
+
+All experiments executed strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU) on an AMD Ryzen~7 9800X3D workstation and are archived verbatim in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json} (total runtime \texttt{6.403~s}, \texttt{all\_gates\_passed = true}).
+
+\subsection{Cohort A: 24/24 Structured Synthesis, Query \& Skewed Facet RAG Benchmarks}
+
+Cohort~A evaluates \textbf{24/24} structured benchmarks spanning three regimes (Table~\ref{tab:va_cohort_a}): (i) \texttt{8} \texttt{RPF} index-synthesis configurations from $d=16$ ($L=2$, $64$ records, padding ratio \texttt{0.0588}) up to $d=256$ ($L=6$, $256$ records, padding ratio \texttt{0.5556}), plus \texttt{3} folded-PCA configurations (ranks $8, 12, 16$), all verified for \texttt{VA1a}, \texttt{VA1b}, and \texttt{VA2}; (ii) \texttt{8} query top-$k$ workloads across squared-$L_2$ and negated inner product (\texttt{neg\_ip}, $k=3..12$, $n_{\mathrm{probes}}=1..8$), achieving \texttt{100\%} exact match against the brute-force routed oracle; and (iii) \texttt{8} skewed multi-facet RAG suites (\texttt{8} to \texttt{32} facets, $\varepsilon \in [0.00, 0.10]$, including extreme score ranges and $O(1)$ maintenance), where global top-$k$ covers at most \texttt{2}--\texttt{3} facets per query while VISTACert certifies \texttt{100\%} of facets with \texttt{0.0} true error across \texttt{24}--\texttt{67} deterministic repair rounds.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~A structured verification suite (\texttt{24/24} passed), 4-way golden parity (\texttt{24/24}), and Z3~5.5.0 symbolic checks (\texttt{15/15}) from \texttt{artifacts/phase1\_report.json}.}
+\label{tab:va_cohort_a}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\jdheadrow
+\textbf{Cohort A Verification Group} & \textbf{Scope / Pass} & \textbf{Formal Laws Exercised} & \textbf{Verified Quantitative Outcomes} \\
+\midrule
+\jdbestrow
+4-Way Golden Parity (\texttt{golden\_vectors.json}) & 24 / 24 (100.0\%) & \texttt{VA1a}--\texttt{VA5} & \texttt{0} mismatches across Lean, C++/AVX-512F, Py/Z3, Oracle; \texttt{sizeof == 40} \\
+\texttt{RPF} / Folded-PCA Synthesis (\texttt{rpf\_01..08}) & 8 / 8 PASS & \texttt{VA1a}, \texttt{VA1b}, \texttt{VA2} & $d \in [16,256]$, $L \in [2,6]$, PCA ranks $\{8,12,16\}$, pad ratio \texttt{0.0588}--\texttt{0.5556} \\
+Routed Top-$k$ Queries (\texttt{qry\_01..08}) & 8 / 8 PASS & \texttt{VA3} (\texttt{l2}, \texttt{neg\_ip}) & $k \in [3,12]$, $n_{\mathrm{probes}} \in [1,8]$, \texttt{25}--\texttt{128} cands, \texttt{8/8} brute-force exact \\
+Skewed Facet RAG (\texttt{fac\_01..08}) & 8 / 8 PASS & \texttt{VA4a}--\texttt{VA4c}, \texttt{VA5} & \texttt{8}--\texttt{32} facets, $\varepsilon \in [0, 0.10]$: Global \texttt{2}--\texttt{3} vs.\ VISTACert \texttt{100\%} (\texttt{0.0} err) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort B: Read-Only Live Hippo 24-Facet Audit \& AVX-512F/$O(1)$ Speedups}
+
+Cohort~B validates VISTACert against real local embeddings and measures native verification throughput (Table~\ref{tab:va_cohort_b}):
+\begin{itemize}
+  \item \textbf{Read-Only Hippo \texttt{research.sqlite} Audit (\texttt{0} Writes):} Loading \texttt{504} real \texttt{768d} \texttt{float16} (\texttt{embeddinggemma-2}) chunks grouped into \texttt{24} anonymized document facets strictly read-only, VISTACert synthesizes and verifies the full \texttt{RPF} index in \texttt{1,226.70~ms} with \texttt{0} omitted chunks. Under a standard global top-$k$ query ($k=20$), only \textbf{9/24} facets (\texttt{37.5\%}) receive any representation, \textbf{15/24} facets are completely starved, and covered facets still incur a maximum estimation error of \textbf{1.67131}. By contrast, VISTACert's per-facet verify-and-repair loop ($\varepsilon = 0.05$) certifies all \textbf{24/24} facets (\texttt{100.0\%}, \texttt{0} starved) with \textbf{0.0} true error ($\le 0.05$).
+  \item \textbf{C++20/\texttt{AVX-512F} \& $O(1)$ Microbenchmarks:} Across all four computational hotspots with \texttt{0} parity mismatches, VISTACert achieves \textbf{2,144.5$\times$} on \texttt{768d} L2 top-$k$ verification (\texttt{0.0445~ms} vs.\ \texttt{95.4306~ms}), \textbf{1,628.0$\times$} on \texttt{1000}$\times$\texttt{768d} \texttt{RPF} hyperplane checks (\texttt{0.0415~ms} vs.\ \texttt{67.5607~ms}), \textbf{1,301.0$\times$} on $O(1)$ 40-byte insert+delete maintenance at $N = 10{,}000$ (\texttt{2.4617~$\mu$s} vs.\ \texttt{3,202.70~$\mu$s}, \texttt{0.0} roundtrip drift), and \textbf{838.3$\times$} on \texttt{100k}-slot KoalaBear grand products (\texttt{0.0307~ms} vs.\ \texttt{25.7351~ms}, exact residue \texttt{1973519055}).
+\end{itemize}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B read-only live Hippo 24-facet audit (\texttt{research.sqlite}, \texttt{504}$\times$\texttt{768d} \texttt{float16}, \texttt{0} writes) and C++20/\texttt{AVX-512F} + $O(1)$ microbenchmarks (\texttt{artifacts/phase1\_report.json}).}
+\label{tab:va_cohort_b}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\jdheadrow
+\textbf{Cohort B Benchmark / Audit Regime} & \textbf{Workload Scale} & \textbf{VISTACert} & \textbf{Baseline} & \textbf{Speedup / Gain} & \textbf{Error / Drift} & \textbf{Exact Parity} \\
+\midrule
+\jdbestrow
+Hippo \texttt{research.sqlite} 24-Facet RAG & 504$\times$768d, 24 facets & \textbf{24/24 (100.0\%)} & 9/24 (37.5\%, 15 starved) & \textbf{+62.5 pp} cov. & \textbf{0.0} vs.\ 1.67131 & 0 omitted / 0 writes \\
+\midrule
+\jdbestrow
+\texttt{AVX-512F} L2 Top-$k$ Dominance & 768d, $k{=}16$, $1{,}000$ unsel. & \textbf{0.0445~ms} & 95.4306~ms & \textbf{2,144.5$\times$} & 0 diffs & 0 mismatches \\
+\texttt{AVX-512F} \texttt{RPF} Single-Plane Check & 1,000$\times$768d vectors & \textbf{0.0415~ms} & 67.5607~ms & \textbf{1,628.0$\times$} & 0 diffs & 0 mismatches \\
+$O(1)$ 40-Byte Facet Insert + Delete & $N = 10{,}000$, \texttt{40~B} struct & \textbf{2.4617~$\mu$s} & 3,202.70~$\mu$s & \textbf{1,301.0$\times$} & \textbf{0.0} drift & \texttt{sizeof == 40} \\
+\texttt{AVX-512F} KoalaBear Grand Product & 100,000 slots mod $P$ & \textbf{0.0307~ms} & 25.7351~ms & \textbf{838.3$\times$} & exact mod $P$ & \texttt{1973519055} match \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort C: 12/12 Adversarial Red-Team Matrix, Python Shim \& 8-Tool MCP Server}
+
+VISTACert exposes both a drop-in Python API (\texttt{build\_\allowbreak certified\_\allowbreak rpf}, \texttt{verify\_\allowbreak index\_\allowbreak synthesis}, \texttt{query\_\allowbreak certified\_\allowbreak topk}, \texttt{verify\_\allowbreak query\_\allowbreak topk}, \texttt{aggregate\_\allowbreak facets\_\allowbreak certified}, \texttt{verify\_\allowbreak facet\_\allowbreak cert}) and a zero-dependency stdio JSON-RPC~2.0 MCP server (\texttt{vistacert-mcp}) providing \texttt{8} fail-closed \texttt{vista\_*} tools with strict \texttt{additionalProperties: false} argument validation. Cohort~C challenges both interfaces with \texttt{12} adversarial exploits (\texttt{ATK-01}--\texttt{ATK-12}, including re-signed index digests where the attacker recomputes valid bucket and tree SHA-256 hashes over forged payloads; Table~\ref{tab:va_redteam}). All \textbf{12/12} attacks fail closed identically across both Python shim and MCP adapter.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.06}
+\caption{Cohort~C adversarial red-team matrix (\texttt{12/12} blocked fail-closed identically across both Python shim and 8-tool JSON-RPC~2.0 MCP adapter; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:va_redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcllcc@{}}
+\toprule
+\jdheadrow
+\textbf{Attack ID} & \textbf{Law / Bug} & \textbf{Adversarial Input / Forgery Attempt} & \textbf{Verified Fail-Closed Refusal Diagnostic} & \textbf{Shim} & \textbf{MCP} \\
+\midrule
+\texttt{ATK-01} & \texttt{BUG1a} & Silent record omission during \texttt{RPF} synthesis & KoalaBear product \texttt{1576377610 != 1877380256} & Blocked & Blocked \\
+\texttt{ATK-02} & \texttt{BUG1b} & Record duplication/substitution replacing vector & KoalaBear mismatch \texttt{1810833491} + split fail & Blocked & Blocked \\
+\texttt{ATK-03} & \texttt{VA2} & Non-unit padding slot (\texttt{pad\_factor = 2}) & Non-unit \texttt{pad\_factor=2} + product mismatch & Blocked & Blocked \\
+\texttt{ATK-04} & \texttt{VA1a} & Misrouted record violating hyperplane $w \cdot x \ge \tau$ & Hyperplane split violation + AVX-512 check fail & Blocked & Blocked \\
+\texttt{ATK-05} & \texttt{VA1b} & Corrupted folded-PCA normal breaking $(P^T u) \cdot x$ & Folded normal $\ne P^T u$ + 24 PCA adjoint fails & Blocked & Blocked \\
+\texttt{ATK-06} & \texttt{BUG2} & Dropped closer neighbor in routed bucket & Unselected \texttt{d=241 < d\_k=560} rejected & Blocked & Blocked \\
+\texttt{ATK-07} & \texttt{VA3} & Unsorted top-$k$ result distance list & Unsorted distances \texttt{290 > 286 > 241} rejected & Blocked & Blocked \\
+\texttt{ATK-08} & \texttt{BUG3} & Unrescaled shard merge across differing anchors & Claimed \texttt{W=2.0, S=6.0} vs.\ \texttt{1.0067, 5.0067} & Blocked & Blocked \\
+\texttt{ATK-09} & \texttt{BUG4} & Truncated facet exceeding error budget $\varepsilon$ & \texttt{err\_bound=2.0 > eps=0.25} rejected & Blocked & Blocked \\
+\texttt{ATK-10} & \texttt{BUG5} & Forged underestimated omitted mass $W_{\mathrm{omit}}$ & Forged \texttt{w\_omit=0.05 < 1.0} lower bound & Blocked & Blocked \\
+\texttt{ATK-11} & \texttt{VA4/5} & Out-of-range facet payload $v > v_{\max}$ ($S > W v_{\max}$) & \texttt{S=14.0} outside \texttt{[2.0, 10.0]} rejected & Blocked & Blocked \\
+\texttt{ATK-12} & \texttt{SCI} & 1-bit tampered \texttt{golden\_vectors.json} digest & SHA-256 mismatch vs.\ \texttt{f880d438...fab51f4} & Blocked & Blocked \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Honest Scope Boundaries and Limitations}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Single-Challenge Prime-Field Soundness vs.\ Extension Fields:} Module~2 proves exact algebraic multiset conservation over KoalaBear $F_P$ ($P = 2^{31} - 2^{24} + 1$) for every Fiat--Shamir challenge $\alpha$. Under a single random challenge, Schwartz--Zippel error is at most $N / P$; 128-bit cryptographic security against adaptive provers requires $k$-fold challenges or degree-4/5 extensions.
+  \item \textbf{IEEE-754 Fast Path vs.\ Exact Constructive \texttt{RatQ} Verification:} The \texttt{40}-byte C++ accumulator uses overflow-safe max-shifted IEEE-754 \texttt{binary64} arithmetic for sub-microsecond throughput, while Lean~4.37.0 and \texttt{vista\_check\_*\_exact\_q} prove exact rational inequalities with zero rounding error. Moreover, \texttt{VA4c}'s $O(1)$ deletion applies to ordinary non-anchor items; deleting the active maximum-score anchor requires a facet rescan to establish the next anchor.
+  \item \textbf{Routed-Bucket Exactness in ANN Search:} \texttt{VA3} certifies exact top-$k$ dominance across every record in probed \texttt{RPF} buckets (recall over unprobed buckets depends on $L$, forest size, and $n_{\mathrm{probes}}$), matching the verifiable-ANN contract \cite{qiu2026vista}; full scans ($n_{\mathrm{probes}} = 2^L$, e.g., \texttt{qry\_08}) recover global exactness.
+  \item \textbf{Hardware Portability:} The \texttt{AVX-512F} kernels target x86-64 CPUs with \texttt{AVX-512F} (AMD Zen~4/5, Intel Skylake-X+/Xeon); other CPUs fall back cleanly to bit-identical scalar/Python execution.
+\end{enumerate}
+\end{jdcallout}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES="-1"}, \texttt{0~B} GPU); AMD Ryzen~7 9800X3D, MSVC VS~2022 C++20/\texttt{AVX-512F} (\texttt{/O2 /arch:AVX512 /fp:precise}).}
+  \jdreportrow{Formal Proofs}{86 Pure-\texttt{Init} Lean~4.37.0 theorems (0~Mathlib, 0~\texttt{sorryAx}, 0~\texttt{Classical.choice}, 0~\texttt{Lean.ofReduceBool}, 0~\texttt{Lean.trustCompiler}), 10/10 neg.\ controls (\texttt{rc=1}), 15/15 Z3~5.5.0 checks.}
+  \jdreportrow{Native Core \& Parity}{2,144.5$\times$ L2, 1,628.0$\times$ RPF, 1,301.0$\times$ $O(1)$ (\texttt{0.0} drift), 838.3$\times$ KoalaBear; 24/24 4-way parity (\texttt{sizeof == 40}, SHA-256 \texttt{f880d438...fab51f4}).}
+  \jdreportrow{Empirical Scope}{24/24 Cohort~A structured benchmarks; read-only Hippo 504$\times$768d 24-facet audit (24/24 vs.\ 9/24); 12/12 red-team blocked (shim + 8-tool MCP); 32/32 \texttt{pytest}.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All five Lean~4.37.0 modules, axiom audits, golden-vector emissions, Z3 checks, C++20/\texttt{AVX-512F} kernels, and three benchmark cohorts reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{lake -d lean env lean} with \texttt{-D warningAsError=true -D warn.sorry=true} on \texttt{lean/\allowbreak VerifyAxioms.lean}, \texttt{uv run python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak vistacert\_\allowbreak z3.py}, \texttt{uv run vistacert verify-golden}, \texttt{uv run python -m bench.\allowbreak run\_\allowbreak all\_\allowbreak cohorts}, and \texttt{uv run python -m pytest -v} (\texttt{32/32} tests including live Lean~4.37.0 kernel checks of emitted \texttt{RPF}, top-$k$, and facet certificates; \texttt{0} \texttt{ruff}/\texttt{ty} diagnostics).}
+
+\natavail{Code, proof, and data availability}{All source code, five Pure-\texttt{Init} Lean~4.37.0 proof modules, 10 failing negative controls, Z3 verification scripts, C++20/\texttt{AVX-512F} sources, and sealed \texttt{golden\_vectors.json} + \texttt{phase1\_report.json} receipts are archived at \url{https://github.com/inSeas0n/vistacert-frontier} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25315662}{10.5281/zenodo.25315662}; Concept DOI \href{https://doi.org/10.5281/zenodo.25315661}{10.5281/zenodo.25315661}~\cite{endres2026vistacert}). Code is licensed under MIT, formal proofs and golden vectors under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Built with AI engineering assistance from Gemini~4 Neon~xHigh; all 86 Lean~4.37.0 theorems, 10 failing negative controls, 15 Z3~5.5.0 symbolic checks, C++20/\texttt{AVX-512F} kernels, and 4-way differential parity benchmarks were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{qiu2026vista}
+Z.~Qiu, C.~Li, F.~Jin, and B.~Yuan, ``VISTA: Verifiable index synthesis for trusted ANN,'' \emph{arXiv preprint arXiv:2612.03847}, 2026.
+
+\bibitem{ding2026beyond}
+J.~Ding and X.~Zhang, ``Beyond global top-$k$: Certified soft aggregation over semantic facets,'' \emph{arXiv preprint arXiv:2612.00507}, 2026.
+
+\bibitem{hansen2026translation}
+A.~Bastounis, F.~Circelli, and A.~C. Hansen, ``Navier--Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs,'' \emph{arXiv preprint arXiv:2610.08144}, 2026.
+
+\bibitem{dasgupta2008random}
+S.~Dasgupta and Y.~Freund, ``Random projection trees and low dimensional manifolds,'' in \emph{Proc.\ ACM STOC}, 2008, pp.~537--546.
+
+\bibitem{milakov2018online}
+M.~Milakov and N.~Gimelshein, ``Online normalizer calculation for softmax,'' \emph{arXiv preprint arXiv:1805.02867}, 2018.
+
+\bibitem{nadaraya1964estimating}
+E.~A. Nadaraya, ``On estimating regression,'' \emph{Theory of Probability and Its Applications}, vol.~9, no.~1, pp.~141--142, 1964.
+
+\bibitem{watson1964smooth}
+G.~S. Watson, ``Smooth regression analysis,'' \emph{Sankhya: The Indian Journal of Statistics, Series A}, vol.~26, no.~4, pp.~359--372, 1964.
+
+\bibitem{schwartz1980fast}
+J.~T. Schwartz, ``Fast probabilistic algorithms for verification of polynomial identities,'' \emph{J.\ ACM}, vol.~27, no.~4, pp.~701--717, 1980.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{endres2026vistacert}
+J.~D. Endres, ``VISTACert (\texttt{v1.0.0}): Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25315662.
+\end{thebibliography}
+}
+
+\balance
+\end{document}

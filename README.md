@@ -10,6 +10,8 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & ML](https://jordanendres.com/systems) · `SIMD, CUDA & Search` · Related: [`Cone-RaBitQ`](https://github.com/inSeas0n/Cone-RaBitQ) · [`ez-lattice`](https://github.com/inSeas0n/ez-lattice) · [`lattice-simd`](https://github.com/inSeas0n/lattice-simd) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
+> **Preprint (7 pp, CC-BY-4.0):** [Monograph & BibTeX](https://jordanendres.com/papers/vistacert-frontier) · [Preprint PDF](https://jordanendres.com/papers/vistacert-frontier.pdf) · TeX in [`paper/`](paper/main.tex)
+
 # VISTACert v1.0.0
 
 **Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation**
