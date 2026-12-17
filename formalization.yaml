@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "VISTACert: Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 Classical.choice) formalization proving every
+    core theorem family of VISTACert across five modules (116 total positive theorems, 86 public
+    theorems audited in lean/VerifyAxioms.lean, 28 curated headline theorems restated and
+    exact-axiom-pinned in lean/Challenge.lean): KoalaBear prime field F_P (P = 2^31 - 2^24 + 1 =
+    2130706433), constructive exact rationals RatQ, and exact integer vector/matrix primitives
+    (Module 1); exclusive/exhaustive RPF hyperplane routing (VA1a), folded-PCA linear adjoint
+    equivalence (VA1b), and order-independent KoalaBear prime-field multiset record conservation
+    with padding-1 invariance plus BUG1a/BUG1b/ATK-03 refutations (VA2, Module 2); exact routed
+    squared-L2 and inner-product sorted top-k dominance plus BUG2 refutation (VA3, Module 3);
+    shift-invariant overflow-safe mergeable max-shifted online softmax facet monoid and O(1)
+    insert/delete exactness (VA4a-VA4c) paired with the exact cross-multiplied per-facet
+    omitted-mass error envelope, repair gate soundness/contrapositive, and BUG3-BUG5 refutations
+    (VA5, Module 4); and non-vacuity inhabitation witnesses plus executable certificate checker
+    soundness bridges (Module 5). All 28 audited theorems in lean/Challenge.lean stay strictly
+    within {propext, Quot.sound} (7 zero-axiom, 18 propext-only, 3 [propext, Quot.sound]; 0
+    Classical.choice, 0 sorryAx, 0 native_decide), are independently replayed end-to-end across
+    5 kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron), and
+    are paired with 10 kernel-failing negative controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.DB"
+    - "cs.IR"
+    - "cs.LO"
+    - "cs.CR"
+  msc2020:
+    - "68V15"
+    - "68P20"
+    - "68T07"
+    - "11T06"
+
+sources:
+  - title: "VISTACert: Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25315662"
+    type: "article"
+    location: "Section 2 (Formal Theory: Theorems 1-3 covering VA1a-VA5, BUG1a-BUG5, ATK-03, and Table 1 Pure-Init Lean 4.37.0 Proof Tower)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25315661; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent verifiable ANN synthesis and certified semantic-facet RAG
+      development using Pure-Init Lean 4.37.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 negative controls, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, Z3 5.5.0 symbolic checks, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 9 positive Pure-Init Lean 4.37.0 files (5 core proof modules under lean/VISTACert/,
+    lean/VISTACert.lean umbrella, lean/Challenge.lean, lean/VerifyAxioms.lean, and
+    lean/EmitGoldenVectors.lean; 116 total positive theorems, 86 public theorems audited in
+    lean/VerifyAxioms.lean, 0 sorry, 0 Classical.choice, 0 Mathlib) and 10 failing negative
+    controls (lean/neg/). The minimal-import lean/Challenge.lean audits 28 curated headline
+    theorems across VA1a-VA5, BUG1a-BUG5, ATK-03, and executable soundness bridges (7 zero-axiom,
+    18 propext-only, 3 [propext, Quot.sound]; 0 Classical.choice, 0 sorryAx, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && agy-verify publish-audit --repo vistacert-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "VISTACert.koalaBearP_formula"
+      file: "lean/VISTACert/ExactFieldRatCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va1a_hyperplane_exhaustive"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va1a_hyperplane_exclusive"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va1b_folded_pca_adjoint"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va1b_folded_pca_split_equiv"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va2_grandProduct_perm"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va2_bucketProduct_padding_invariant"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va2_multiset_conservation"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug1a_omission_refuted"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug1b_duplication_refuted"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.atk03_nonunit_padding_refuted"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va3_sqL2_topk_dominance"
+      file: "lean/VISTACert/QueryRoutingTopK.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va3_ip_topk_dominance"
+      file: "lean/VISTACert/QueryRoutingTopK.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug2_dropped_closer_neighbor_refuted"
+      file: "lean/VISTACert/QueryRoutingTopK.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4a_scale_invariance"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4a_rescale_preserves_valid"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4b_shift_exponents_nonpos"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4b_merge_comm"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4b_merge_assoc"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.FacetStateQ.va4c_insert_delete_exact"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va5_omitted_mass_error_bound"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va5_repair_gate_sound"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.va5_repair_gate_must_reject"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug3_unrescaled_merge_refuted"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug4_truncation_exceeds_eps_refuted"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.bug5_forged_w_omit_refuted"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.checkTopKL2Dominance_sound"
+      file: "lean/VISTACert/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "VISTACert.checkFacetErrorBudget_sound"
+      file: "lean/VISTACert/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 28 audited headline theorems in lean/Challenge.lean (and all 86 audited public theorems in
+    lean/VerifyAxioms.lean) are 100% constructive Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx,
+    0 Classical.choice, 0 native_decide, 0 transcendental axioms), with 7 zero-axiom theorems,
+    18 propext-only theorems, and 3 theorems in {propext, Quot.sound}. Exponential softmax anchor
+    rescaling factors e^{m - m'} are modeled algebraically as exact positive rational scale factors
+    sigma > 0 in RatQ satisfying the exponential cocycle identity. Independent Z3 5.5.0 symbolic
+    checks (15/15 in proofs/symbolic/verify_vistacert_z3.py), 4-way golden-vector parity (24/24 in
+    artifacts/golden_vectors.json), C++20/AVX-512F and read-only Hippo benchmarks (artifacts/
+    phase1_report.json), and 12/12 red-team checks (bench/redteam_suite.py) are verified and
+    SHA-256 pinned separately and not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (19 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs exact axiom pinning (28/28 theorems <= {propext, Quot.sound},
+    0 Classical.choice), full VerifyAxioms.lean audit (86/86 theorems, 0 Classical.choice),
+    isolated temp-directory T2-HN1 axiom-pollution rejection test (rc=1), 10/10 failing kernel
+    negative controls (lean/neg/, rc=1), targeted Lean/Z3 pytest suite (tests/test_lean_and_z3.py),
+    and agy-verify publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "VISTACert"
+  statements:
+    - source: "Paper Theorem 1 (KoalaBear F_P, VA1a Hyperplane Partition, VA1b Folded-PCA Adjoint, VA2 Multiset Conservation & BUG1a/BUG1b/ATK-03)"
+      lean: "VISTACert.{koalaBearP_formula,va1a_hyperplane_exhaustive,va1a_hyperplane_exclusive,va1b_folded_pca_adjoint,va1b_folded_pca_split_equiv,va2_grandProduct_perm,va2_bucketProduct_padding_invariant,va2_multiset_conservation,bug1a_omission_refuted,bug1b_duplication_refuted,atk03_nonunit_padding_refuted}"
+      file: "lean/VISTACert/RPFIndexSynthesis.lean"
+      status: "Proved"
+    - source: "Paper Theorem 2 (VA3 Exact Routed Squared-L2 & Inner-Product Top-k Dominance & BUG2 Refutation)"
+      lean: "VISTACert.{va3_sqL2_topk_dominance,va3_ip_topk_dominance,bug2_dropped_closer_neighbor_refuted}"
+      file: "lean/VISTACert/QueryRoutingTopK.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3 (VA4a-VA4c Shift-Invariant Online Softmax Monoid & O(1) Maintenance, VA5 Omitted-Mass Envelope & Repair Gate, BUG3-BUG5)"
+      lean: "VISTACert.{FacetStateQ.va4a_scale_invariance,FacetStateQ.va4a_rescale_preserves_valid,FacetStateQ.va4b_shift_exponents_nonpos,FacetStateQ.va4b_merge_comm,FacetStateQ.va4b_merge_assoc,FacetStateQ.va4c_insert_delete_exact,va5_omitted_mass_error_bound,va5_repair_gate_sound,va5_repair_gate_must_reject,bug3_unrescaled_merge_refuted,bug4_truncation_exceeds_eps_refuted,bug5_forged_w_omit_refuted}"
+      file: "lean/VISTACert/OnlineSoftmaxFacetBound.lean"
+      status: "Proved"
+    - source: "Module 5 Executable Certificate Checker Soundness Bridges (VA3 & VA5)"
+      lean: "VISTACert.{checkTopKL2Dominance_sound,checkFacetErrorBudget_sound}"
+      file: "lean/VISTACert/InhabitationAndRefinement.lean"
+      status: "Proved"

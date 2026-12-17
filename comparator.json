@@ -1,0 +1,67 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "VISTACert",
+  "theorem_names": [
+    "VISTACert.koalaBearP_formula",
+    "VISTACert.va1a_hyperplane_exhaustive",
+    "VISTACert.va1a_hyperplane_exclusive",
+    "VISTACert.va1b_folded_pca_adjoint",
+    "VISTACert.va1b_folded_pca_split_equiv",
+    "VISTACert.va2_grandProduct_perm",
+    "VISTACert.va2_bucketProduct_padding_invariant",
+    "VISTACert.va2_multiset_conservation",
+    "VISTACert.bug1a_omission_refuted",
+    "VISTACert.bug1b_duplication_refuted",
+    "VISTACert.atk03_nonunit_padding_refuted",
+    "VISTACert.va3_sqL2_topk_dominance",
+    "VISTACert.va3_ip_topk_dominance",
+    "VISTACert.bug2_dropped_closer_neighbor_refuted",
+    "VISTACert.FacetStateQ.va4a_scale_invariance",
+    "VISTACert.FacetStateQ.va4a_rescale_preserves_valid",
+    "VISTACert.FacetStateQ.va4b_shift_exponents_nonpos",
+    "VISTACert.FacetStateQ.va4b_merge_comm",
+    "VISTACert.FacetStateQ.va4b_merge_assoc",
+    "VISTACert.FacetStateQ.va4c_insert_delete_exact",
+    "VISTACert.va5_omitted_mass_error_bound",
+    "VISTACert.va5_repair_gate_sound",
+    "VISTACert.va5_repair_gate_must_reject",
+    "VISTACert.bug3_unrescaled_merge_refuted",
+    "VISTACert.bug4_truncation_exceeds_eps_refuted",
+    "VISTACert.bug5_forged_w_omit_refuted",
+    "VISTACert.checkTopKL2Dominance_sound",
+    "VISTACert.checkFacetErrorBudget_sound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "fa58454456fd2d1654cbbad5eba6ae024e26582a2d62c83b97c078baaabc4641",
+  "file_sha256": {
+    "lean/Challenge.lean": "8234457b3cd30ca4e2abeb598119011be7cbfd1502ce168f7dcee66082195554",
+    "lean/VISTACert.lean": "298faf53cdab1e752b1a38aae33f9000623051a002b990ad6cea2d389cf73e80",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "d3d3068d448cac8d90973c248b1952f11cfec628a2706c80478d04be82a1e0f5",
+    "lean/lake-manifest.json": "e5011a947da2457d8571e13f777597189418aa3a6ab457c57031958c70bd2850"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 28,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 Classical.choice, 0 native_decide; 7 zero-axiom, 18 propext-only, 3 [propext, Quot.sound]); full NDJSON export of all 28 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo vistacert-frontier --paranoid --palomar-ready --pretty"
+  }
+}
