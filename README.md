@@ -15,6 +15,7 @@
 **Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation**
 
 [![CI](https://github.com/inSeas0n/vistacert-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/vistacert-frontier/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25315662.svg)](https://doi.org/10.5281/zenodo.25315662)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Data & Proofs: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Vectors-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-success.svg)](lean/lean-toolchain)

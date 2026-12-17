@@ -24,5 +24,6 @@
       "@id": "https://orcid.org/0009-0007-1081-324X"
     }
   ],
-  "description": "Proof-carrying verifiable ANN index synthesis, KoalaBear prime-field multiset record conservation, exact top-k dominance verification, and 40-byte overflow-safe online max-shifted softmax semantic-facet RAG aggregation with exact omitted-mass error bounds."
+  "description": "Proof-carrying verifiable ANN index synthesis, KoalaBear prime-field multiset record conservation, exact top-k dominance verification, and 40-byte overflow-safe online max-shifted softmax semantic-facet RAG aggregation with exact omitted-mass error bounds.",
+  "identifier": "https://doi.org/10.5281/zenodo.25315662"
 }
