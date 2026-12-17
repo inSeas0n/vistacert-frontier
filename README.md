@@ -1,7 +1,20 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="vistacert-frontier — Verified Results Overview" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & ML](https://jordanendres.com/systems) · `SIMD, CUDA & Search` · Related: [`Cone-RaBitQ`](https://github.com/inSeas0n/Cone-RaBitQ) · [`ez-lattice`](https://github.com/inSeas0n/ez-lattice) · [`lattice-simd`](https://github.com/inSeas0n/lattice-simd) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
+
 # VISTACert v1.0.0
 
 **Proof-Carrying Verifiable ANN Index Synthesis, Multiset Record Conservation, and Certified Online Softmax Semantic-Facet RAG Aggregation**
 
+[![CI](https://github.com/inSeas0n/vistacert-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/vistacert-frontier/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Data & Proofs: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Vectors-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-success.svg)](lean/lean-toolchain)

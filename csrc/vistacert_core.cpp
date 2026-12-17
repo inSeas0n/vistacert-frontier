@@ -1,7 +1,9 @@
 #define VISTACERT_CORE_EXPORTS
 #include "vistacert_core.h"
 
+#if defined(__AVX512F__)
 #include <immintrin.h>
+#endif
 #ifdef _MSC_VER
 #include <intrin.h>
 #endif
@@ -151,6 +153,7 @@ inline bool rat_le(RatI128 a, RatI128 b) {
     return i128_le(i128_mul(a.num, b.den), i128_mul(b.num, a.den));
 }
 
+#if defined(__AVX512F__)
 inline int64_t hsum_epi64_avx512(__m512i v) {
     alignas(64) int64_t lanes[8];
     _mm512_store_si512(reinterpret_cast<__m512i*>(lanes), v);
@@ -176,6 +179,7 @@ inline __m512i koalabear_mont_mul_8x64_avx512(
     __mmask8 ge = _mm512_cmpge_epu64_mask(u, p_vec);
     return _mm512_mask_sub_epi64(u, ge, u, p_vec);
 }
+#endif
 
 constexpr uint32_t kSha256K[64] = {
     0x428a2f98U, 0x71374491U, 0xb5c0fbcfU, 0xe9b5dba5U,
@@ -224,9 +228,11 @@ VISTA_API int64_t vista_dot_i32_avx512(
     if (!w || !x || d <= 0) {
         return 0;
     }
+    int32_t i = 0;
+    int64_t total = 0;
+#if defined(__AVX512F__)
     __m512i acc_even = _mm512_setzero_si512();
     __m512i acc_odd = _mm512_setzero_si512();
-    int32_t i = 0;
     for (; i + 16 <= d; i += 16) {
         __m512i vw = _mm512_loadu_si512(reinterpret_cast<const void*>(w + i));
         __m512i vx = _mm512_loadu_si512(reinterpret_cast<const void*>(x + i));
@@ -239,7 +245,8 @@ VISTA_API int64_t vista_dot_i32_avx512(
         __m512i p_odd = _mm512_mul_epi32(vw_odd, vx_odd);
         acc_odd = _mm512_add_epi64(acc_odd, p_odd);
     }
-    int64_t total = hsum_epi64_avx512(_mm512_add_epi64(acc_even, acc_odd));
+    total = hsum_epi64_avx512(_mm512_add_epi64(acc_even, acc_odd));
+#endif
     for (; i < d; ++i) {
         total += static_cast<int64_t>(w[i]) * static_cast<int64_t>(x[i]);
     }
@@ -396,6 +403,9 @@ VISTA_API uint32_t vista_koalabear_grand_product_avx512(
     }
     const uint32_t a_mod = alpha % kKoalaBearP;
 
+    int32_t i = 0;
+    uint64_t prod = 1ULL;
+#if defined(__AVX512F__)
     const __m512i p32 = _mm512_set1_epi32(static_cast<int32_t>(kKoalaBearP));
     const __m512i a32 = _mm512_set1_epi32(static_cast<int32_t>(a_mod));
     const __m512i ones32 = _mm512_set1_epi32(1);
@@ -406,7 +416,6 @@ VISTA_API uint32_t vista_koalabear_grand_product_avx512(
     __m512i acc_even = _mm512_set1_epi64(1);
     __m512i acc_odd = _mm512_set1_epi64(1);
 
-    int32_t i = 0;
     uint64_t n_vec_iters = 0;
     for (; i + 16 <= n_slots; i += 16) {
         __m512i h = _mm512_loadu_si512(reinterpret_cast<const void*>(hashes + i));
@@ -437,7 +446,6 @@ VISTA_API uint32_t vista_koalabear_grand_product_avx512(
         ++n_vec_iters;
     }
 
-    uint64_t prod = 1ULL;
     if (n_vec_iters > 0ULL) {
         alignas(64) uint64_t ev[8];
         alignas(64) uint64_t od[8];
@@ -451,6 +459,7 @@ VISTA_API uint32_t vista_koalabear_grand_product_avx512(
         uint64_t r_fix = pow_mod_u64(kKoalaBearRModP, 16ULL * n_vec_iters, kKoalaBearP);
         prod = (prod * r_fix) % kKoalaBearP;
     }
+#endif
 
     // Scalar tail (< 16 slots)
     for (; i < n_slots; ++i) {
@@ -470,9 +479,11 @@ VISTA_API int64_t vista_sq_l2_i32_avx512(
     if (!q || !x || d <= 0) {
         return 0;
     }
+    int32_t i = 0;
+    int64_t total = 0;
+#if defined(__AVX512F__)
     __m512i acc0 = _mm512_setzero_si512();
     __m512i acc1 = _mm512_setzero_si512();
-    int32_t i = 0;
     for (; i + 16 <= d; i += 16) {
         // First 8 elements -> exact 64-bit signed diff -> abs -> uint32*uint32 -> uint64 square
         __m256i q0_32 = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(q + i));
@@ -488,7 +499,8 @@ VISTA_API int64_t vista_sq_l2_i32_avx512(
         __m512i ad1 = _mm512_abs_epi64(d1);
         acc1 = _mm512_add_epi64(acc1, _mm512_mul_epu32(ad1, ad1));
     }
-    int64_t total = hsum_epi64_avx512(_mm512_add_epi64(acc0, acc1));
+    total = hsum_epi64_avx512(_mm512_add_epi64(acc0, acc1));
+#endif
     for (; i < d; ++i) {
         int64_t diff = static_cast<int64_t>(q[i]) - static_cast<int64_t>(x[i]);
         total += diff * diff;
